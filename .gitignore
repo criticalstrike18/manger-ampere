@@ -1,0 +1,23 @@
+
+# Binaries and build artifacts
+bin/
+dist/
+downloads/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+test-*
+
+# OS & IDE metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs & temp files
+*.log
+*.tmp
+tmp/

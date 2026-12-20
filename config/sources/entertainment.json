@@ -1,0 +1,1913 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evinous Content Intelligence Source Registry",
+  "vertical": "content_entertainment",
+  "version": "2.0.0",
+  "last_updated": "2026-09-19",
+  "core_law": {
+    "name": "The Zero-Opinion Drop Rule",
+    "description": "If an announcement or release fails to generate either credible Expert Opinion or active Public/Practitioner Opinion within 12–24 hours, it is discarded as dead noise.",
+    "filter_logic": {
+      "no_expert_and_no_public": "DISCARD (Dead noise, unverified PR)",
+      "expert_opinion_alone": "QUALIFIES AS DEEP INTELLIGENCE (Technical/economic audit)",
+      "public_opinion_alone": "QUALIFIES AS GROUND TRUTH (Consumer/developer reality)",
+      "both_expert_and_public": "S-TIER HEADLINE SIGNAL (Creates anchor story card)"
+    }
+  },
+  "tier_key": {
+    "reddit": {
+      "R1": "Specialist, expert-heavy. Working professionals dominate the comments.",
+      "R2": "Engaged community. Mixed professionals and highly literate amateurs.",
+      "R3": "Broad audience reaction. High volume, light reasoning. Useful for sentiment delta.",
+      "R4": "Discovery only or conflict radar. Not a measurement of general consensus."
+    },
+    "x_twitter": {
+      "X1": "Domain professional. Actively does the work being discussed.",
+      "X2": "Credible specialist, economist, or analyst. Publishes structured analysis with methodology.",
+      "X3": "Firsthand practitioner, creator, or senior critic. High judgment.",
+      "X4": "Journalist, scoop-hunter, or aggregator. Discovery and confirmation, not deep analysis."
+    }
+  },
+  "archetypes": [
+    {
+      "id": 1,
+      "name": "Movie Releases",
+      "slug": "movie_releases",
+      "description": "Tension between studio marketing PR (trailers/cinemascore) and technical craft execution vs. critical consensus.",
+      "recommended_permanent_set": [
+        "r/movies (megathreads only)",
+        "r/TrueFilm",
+        "r/Filmmakers",
+        "r/cinematography",
+        "r/editors",
+        "r/VFX",
+        "r/Screenwriting",
+        "@johnaugust",
+        "@davidehrlich",
+        "@alisonwillmore",
+        "@BilgeEbiri",
+        "@812filmreviews",
+        "@MattBelloni",
+        "@richardrushfield",
+        "@MarkHarrisNYC"
+      ],
+      "dynamic_discovery_rules": "Resolve title-specific franchise subreddits (r/marvelstudios, r/DC_Cinematic, r/StarWars, r/horror, r/A24, r/Letterboxd). For craft controversies, prioritize r/cinematography, r/editors, and r/VFX.",
+      "reddit": [
+        {
+          "subreddit": "movies",
+          "tier": "R3",
+          "opinion_type": "public_reaction",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Restrict scraping to posts matching '^Official Discussion.*' or '^Megathread.*'. Discard general feed.",
+          "url": "https://reddit.com/r/movies"
+        },
+        {
+          "subreddit": "flicks",
+          "tier": "R3",
+          "opinion_type": "public_reaction",
+          "set_type": "dynamic",
+          "confidence": "medium",
+          "filter_rule": "Long-tail post-opening weekend discussion.",
+          "url": "https://reddit.com/r/flicks"
+        },
+        {
+          "subreddit": "Letterboxd",
+          "tier": "R3",
+          "opinion_type": "public_reaction",
+          "set_type": "dynamic",
+          "confidence": "medium",
+          "filter_rule": "Gen Z and millennial audience sentiment pulse. Good leading indicator for cult status or review-bombing.",
+          "url": "https://reddit.com/r/Letterboxd"
+        },
+        {
+          "subreddit": "criterion",
+          "tier": "R2",
+          "opinion_type": "public_reaction",
+          "sub_type": "cinephile_physical_media",
+          "set_type": "dynamic",
+          "confidence": "medium",
+          "filter_rule": "Restoration quality, aspect-ratio modifications, color grade integrity, boutique distributor health.",
+          "url": "https://reddit.com/r/criterion"
+        },
+        {
+          "subreddit": "TrueFilm",
+          "tier": "R2",
+          "opinion_type": "expert_opinion",
+          "sub_type": "film_literate",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Structural narrative, cinematic themes, auteur choices. Enforces post character minimum.",
+          "url": "https://reddit.com/r/TrueFilm"
+        },
+        {
+          "subreddit": "Filmmakers",
+          "tier": "R2",
+          "opinion_type": "expert_opinion",
+          "sub_type": "practitioner",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Production realities, indie financing, camera packages, set safety.",
+          "url": "https://reddit.com/r/Filmmakers"
+        },
+        {
+          "subreddit": "cinematography",
+          "tier": "R1",
+          "opinion_type": "expert_opinion",
+          "sub_type": "craft",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Lighting techniques, lens choices, Arri/RED sensor choices, virtual production volume vs practical sets.",
+          "url": "https://reddit.com/r/cinematography"
+        },
+        {
+          "subreddit": "editors",
+          "tier": "R1",
+          "opinion_type": "expert_opinion",
+          "sub_type": "craft",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Pacing flaws, studio reshoot recuts, Avid/Premiere/Resolve workflow constraints.",
+          "url": "https://reddit.com/r/editors"
+        },
+        {
+          "subreddit": "VFX",
+          "tier": "R1",
+          "opinion_type": "expert_opinion",
+          "sub_type": "craft",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Reality check on uncanny CGI, vendor bidding crunch, last-minute director changes, studio exploitation.",
+          "url": "https://reddit.com/r/VFX"
+        },
+        {
+          "subreddit": "Screenwriting",
+          "tier": "R2",
+          "opinion_type": "expert_opinion",
+          "sub_type": "craft",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Script mechanics, dialogue structure, WGA guild rules and strike fallout.",
+          "url": "https://reddit.com/r/Screenwriting"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "johnaugust",
+          "name": "John August",
+          "tier": "X1",
+          "role": "Screenwriter / WGA Board Member",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "WGA guild member / Hollywood peer relations",
+          "status": "active",
+          "url": "https://x.com/johnaugust"
+        },
+        {
+          "handle": "rianjohnson",
+          "name": "Rian Johnson",
+          "tier": "X1",
+          "role": "Feature Director / Writer",
+          "opinion_type": "expert_opinion",
+          "set_type": "follow",
+          "confidence": "high",
+          "conflict": "Active A-list director; rarely critiques peer films",
+          "status": "active",
+          "url": "https://x.com/rianjohnson"
+        },
+        {
+          "handle": "JamesGunn",
+          "name": "James Gunn",
+          "tier": "X1",
+          "role": "Director / Co-CEO of DC Studios",
+          "opinion_type": "expert_opinion",
+          "set_type": "follow",
+          "confidence": "high",
+          "conflict": "Major executive conflict (DC Studios management). Use to verify announcements; discount on industry health.",
+          "status": "active",
+          "url": "https://x.com/JamesGunn"
+        },
+        {
+          "handle": "davidehrlich",
+          "name": "David Ehrlich",
+          "tier": "X3",
+          "role": "Chief Film Critic, IndieWire",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Rotten Tomatoes top critic / Festival jury affiliations",
+          "status": "active",
+          "url": "https://x.com/davidehrlich"
+        },
+        {
+          "handle": "alisonwillmore",
+          "name": "Alison Willmore",
+          "tier": "X3",
+          "role": "Film Critic, New York Magazine / Vulture",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "conflict": "None",
+          "status": "active",
+          "url": "https://x.com/alisonwillmore"
+        },
+        {
+          "handle": "BilgeEbiri",
+          "name": "Bilge Ebiri",
+          "tier": "X3",
+          "role": "Film Critic, New York Magazine / Vulture",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "conflict": "None",
+          "status": "active",
+          "url": "https://x.com/BilgeEbiri"
+        },
+        {
+          "handle": "812filmreviews",
+          "name": "Robert Daniels",
+          "tier": "X3",
+          "role": "Associate Editor, RogerEbert.com",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "conflict": "Festival press circuit",
+          "status": "active",
+          "url": "https://x.com/812filmreviews"
+        },
+        {
+          "handle": "MattBelloni",
+          "name": "Matt Belloni",
+          "tier": "X2",
+          "role": "Founding Partner, Puck / Host of The Town",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Former entertainment lawyer and THR editorial director; extensive studio sources",
+          "status": "active",
+          "url": "https://x.com/MattBelloni"
+        },
+        {
+          "handle": "richardrushfield",
+          "name": "Richard Rushfield",
+          "tier": "X2",
+          "role": "Editorial Director, The Ankler",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Hollywood insider subscriber base",
+          "status": "active",
+          "url": "https://x.com/richardrushfield"
+        },
+        {
+          "handle": "MarkHarrisNYC",
+          "name": "Mark Harris",
+          "tier": "X2",
+          "role": "Film Historian / Journalist",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "conflict": "None",
+          "status": "active",
+          "url": "https://x.com/MarkHarrisNYC"
+        },
+        {
+          "handle": "DiscussingFilm",
+          "name": "DiscussingFilm",
+          "tier": "X4",
+          "role": "Aggregator / Pop Culture News",
+          "opinion_type": "discovery",
+          "set_type": "follow",
+          "confidence": "high",
+          "conflict": "Traffic-driven aggregation",
+          "status": "active",
+          "url": "https://x.com/DiscussingFilm"
+        },
+        {
+          "handle": "jeffsneider",
+          "name": "Jeff Sneider",
+          "tier": "X4",
+          "role": "Scoop Reporter / Publisher of The InSneider",
+          "opinion_type": "discovery",
+          "set_type": "follow",
+          "confidence": "medium",
+          "conflict": "Ad/subscription monetization",
+          "status": "active",
+          "url": "https://x.com/jeffsneider"
+        }
+      ],
+      "bluesky": [
+        {
+          "handle": "davidehrlich.bsky.social",
+          "name": "David Ehrlich",
+          "did": "did:plc:r46sjcga365me6bcgd3mebau",
+          "tier": "X3",
+          "role": "Chief Film Critic, IndieWire",
+          "url": "https://bsky.app/profile/davidehrlich.bsky.social",
+          "endpoint_xrpc": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=davidehrlich.bsky.social",
+          "endpoint_rss": "https://bsky.app/profile/davidehrlich.bsky.social/rss"
+        },
+        {
+          "handle": "markharris.bsky.social",
+          "name": "Mark Harris",
+          "did": "did:plc:uq3rvev7pgya2fky2iug3c4p",
+          "tier": "X2",
+          "role": "Film Historian / Author",
+          "url": "https://bsky.app/profile/markharris.bsky.social",
+          "endpoint_xrpc": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=markharris.bsky.social",
+          "endpoint_rss": "https://bsky.app/profile/markharris.bsky.social/rss"
+        },
+        {
+          "handle": "812filmreviews.bsky.social",
+          "name": "Robert Daniels",
+          "did": "did:plc:5tpt54o4j37y3whg4zrtovd4",
+          "tier": "X3",
+          "role": "Associate Editor, RogerEbert.com",
+          "url": "https://bsky.app/profile/812filmreviews.bsky.social",
+          "endpoint_xrpc": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=812filmreviews.bsky.social",
+          "endpoint_rss": "https://bsky.app/profile/812filmreviews.bsky.social/rss"
+        },
+        {
+          "handle": "johnaugust.bsky.social",
+          "name": "John August",
+          "tier": "X1",
+          "role": "Screenwriter, Big Fish / Charlie and the Chocolate Factory",
+          "url": "https://bsky.app/profile/johnaugust.bsky.social",
+          "endpoint_xrpc": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=johnaugust.bsky.social",
+          "endpoint_rss": "https://bsky.app/profile/johnaugust.bsky.social/rss"
+        }
+      ],
+      "substack_and_newsletters": [
+        {
+          "title": "The Ankler",
+          "author": "Richard Rushfield",
+          "tier": "X2",
+          "platform": "substack",
+          "feed_url": "https://theankler.com/feed",
+          "web_url": "https://theankler.com"
+        },
+        {
+          "title": "The InSneider",
+          "author": "Jeff Sneider",
+          "tier": "X4",
+          "platform": "beehiiv",
+          "feed_url": "https://rss.beehiiv.com/feeds/nZyXiufl4f.xml",
+          "web_url": "https://theinsneider.com"
+        },
+        {
+          "title": "Deadline Hollywood",
+          "author": "Deadline Editorial",
+          "tier": "X1",
+          "platform": "rss",
+          "feed_url": "https://deadline.com/feed/",
+          "web_url": "https://deadline.com"
+        },
+        {
+          "title": "Variety",
+          "author": "Variety Staff",
+          "tier": "X1",
+          "platform": "rss",
+          "feed_url": "https://variety.com/feed/",
+          "web_url": "https://variety.com"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Television / Streaming Releases",
+      "slug": "tv_streaming_releases",
+      "description": "Weekly vs. binge distribution disputes, algorithmic cancelations, showrunner intent, and churn economics.",
+      "recommended_permanent_set": [
+        "r/television",
+        "r/Fauxmoi",
+        "r/editors",
+        "r/Screenwriting",
+        "@poniewozik",
+        "@sepinwall",
+        "@mattzollerseitz",
+        "@TheFienPrint",
+        "@MattBelloni",
+        "@loudmouthjulia",
+        "@RichLightShed"
+      ],
+      "dynamic_discovery_rules": "Resolve title to per-episode discussion thread in show-specific subreddit. For adaptations, resolve source-material subreddit.",
+      "reddit": [
+        {
+          "subreddit": "television",
+          "tier": "R3",
+          "opinion_type": "public_reaction",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Target 'Episode Discussion', 'Season Finale', and cancellation reaction threads.",
+          "url": "https://reddit.com/r/television"
+        },
+        {
+          "subreddit": "Fauxmoi",
+          "tier": "R3",
+          "opinion_type": "public_reaction",
+          "sub_type": "celebrity_industry_culture",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "filter_rule": "Early detection of set dysfunction, toxic work culture, cast conflicts, PR spins.",
+          "url": "https://reddit.com/r/Fauxmoi"
+        },
+        {
+          "subreddit": "NetflixBestOf",
+          "tier": "R4",
+          "opinion_type": "discovery",
+          "set_type": "dynamic",
+          "confidence": "medium",
+          "filter_rule": "Catalog discovery only. Zero explanatory reasoning.",
+          "url": "https://reddit.com/r/NetflixBestOf"
+        },
+        {
+          "subreddit": "editors",
+          "tier": "R1",
+          "opinion_type": "expert_opinion",
+          "sub_type": "craft",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Episodic editing cadence, multi-cam vs single-cam workflows.",
+          "url": "https://reddit.com/r/editors"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "poniewozik",
+          "name": "James Poniewozik",
+          "tier": "X3",
+          "role": "Chief Television Critic, The New York Times",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "None",
+          "status": "active",
+          "url": "https://x.com/poniewozik"
+        },
+        {
+          "handle": "sepinwall",
+          "name": "Alan Sepinwall",
+          "tier": "X3",
+          "role": "Chief Television Critic, Rolling Stone",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "None",
+          "status": "active",
+          "url": "https://x.com/sepinwall"
+        },
+        {
+          "handle": "mattzollerseitz",
+          "name": "Matt Zoller Seitz",
+          "tier": "X3",
+          "role": "TV/Film Critic, RogerEbert.com / New York Magazine",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "conflict": "None",
+          "status": "active",
+          "url": "https://x.com/mattzollerseitz"
+        },
+        {
+          "handle": "TheFienPrint",
+          "name": "Daniel Fienberg",
+          "tier": "X3",
+          "role": "Chief Television Critic, The Hollywood Reporter",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "conflict": "None",
+          "status": "active",
+          "url": "https://x.com/TheFienPrint"
+        },
+        {
+          "handle": "loudmouthjulia",
+          "name": "Julia Alexander",
+          "tier": "X2",
+          "role": "Director of Strategy, Parrot Analytics / Columnist, Puck",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "conflict": "Parrot Analytics demand data vendor relationship",
+          "status": "active",
+          "url": "https://x.com/loudmouthjulia"
+        },
+        {
+          "handle": "RichLightShed",
+          "name": "Rich Greenfield",
+          "tier": "X2",
+          "role": "General Partner & Media Analyst, LightShed Partners",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Investment positions in media equities covered",
+          "status": "active",
+          "url": "https://x.com/RichLightShed"
+        },
+        {
+          "handle": "Lucas_Shaw",
+          "name": "Lucas Shaw",
+          "tier": "X4",
+          "role": "Entertainment / Streaming Reporter, Bloomberg Screentime",
+          "opinion_type": "discovery",
+          "set_type": "follow",
+          "confidence": "medium",
+          "conflict": "None",
+          "status": "active",
+          "url": "https://x.com/Lucas_Shaw"
+        }
+      ],
+      "bluesky": [
+        {
+          "handle": "thefienprint.bsky.social",
+          "name": "Daniel Fienberg",
+          "did": "did:plc:klhtppqx6fxl53xy3vppq4nm",
+          "tier": "X3",
+          "role": "Chief Television Critic, THR",
+          "url": "https://bsky.app/profile/thefienprint.bsky.social",
+          "endpoint_xrpc": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=thefienprint.bsky.social",
+          "endpoint_rss": "https://bsky.app/profile/thefienprint.bsky.social/rss"
+        },
+        {
+          "handle": "loudmouthjulia.bsky.social",
+          "name": "Julia Alexander",
+          "did": "did:plc:j7565dj2dn6z5rwgfxii3267",
+          "tier": "X2",
+          "role": "Director of Strategy, Parrot Analytics",
+          "url": "https://bsky.app/profile/loudmouthjulia.bsky.social",
+          "endpoint_xrpc": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=loudmouthjulia.bsky.social",
+          "endpoint_rss": "https://bsky.app/profile/loudmouthjulia.bsky.social/rss"
+        },
+        {
+          "handle": "poniewozik.bsky.social",
+          "name": "James Poniewozik",
+          "tier": "X3",
+          "role": "Chief Television Critic, The New York Times",
+          "url": "https://bsky.app/profile/poniewozik.bsky.social",
+          "endpoint_xrpc": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=poniewozik.bsky.social",
+          "endpoint_rss": "https://bsky.app/profile/poniewozik.bsky.social/rss"
+        }
+      ],
+      "substack_and_newsletters": [
+        {
+          "title": "What I'm Hearing...",
+          "author": "Matthew Belloni",
+          "co_author": "Julia Alexander",
+          "tier": "X2",
+          "platform": "puck_wordpress_api",
+          "web_url": "https://puck.news/author/matthew-belloni/",
+          "api_url": "https://puck.news/wp-json/wp/v2/posts?author=69541&per_page=10",
+          "tls_fingerprint": "chrome124",
+          "fallback_rss": "https://news.google.com/rss/search?q=site:puck.news+%22Matthew+Belloni%22&hl=en-US&gl=US&ceid=US:en",
+          "podcast_feed": "https://feeds.megaphone.fm/the-town-with-matthew-belloni",
+          "fallback_source": "mattbelloni.bsky.social"
+        },
+        {
+          "title": "Deadline Hollywood",
+          "author": "Deadline Editorial",
+          "tier": "X1",
+          "platform": "rss",
+          "feed_url": "https://deadline.com/feed/",
+          "web_url": "https://deadline.com"
+        },
+        {
+          "title": "Variety",
+          "author": "Variety Staff",
+          "tier": "X1",
+          "platform": "rss",
+          "feed_url": "https://variety.com/feed/",
+          "web_url": "https://variety.com"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Anime Releases and Seasonal Anime",
+      "slug": "anime_seasonal_releases",
+      "description": "Adaptation fidelity, production committee budget crunches, animator subcontracting, and global licensing.",
+      "recommended_permanent_set": [
+        "r/anime",
+        "r/manga",
+        "r/AnimeSakuga",
+        "r/animation",
+        "@Yuyucow",
+        "@SakugaBlog",
+        "@frog_kun",
+        "@worldofcrap",
+        "@amidamidi",
+        "@MangaMoguraRE"
+      ],
+      "dynamic_discovery_rules": "Resolve manga/light novel source subreddits for adaptation complaints. For production troubles, monitor individual animators from Japanese episode credits.",
+      "reddit": [
+        {
+          "subreddit": "anime",
+          "tier": "R2",
+          "opinion_type": "public_reaction",
+          "sub_type": "structured_discussion",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Target automated weekly episode discussion threads. Extract karma scores and sentiment delta.",
+          "url": "https://reddit.com/r/anime"
+        },
+        {
+          "subreddit": "manga",
+          "tier": "R2",
+          "opinion_type": "public_reaction",
+          "sub_type": "source_readers",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Early radar for skipped source chapters, dialogue alterations, or tone shifts.",
+          "url": "https://reddit.com/r/manga"
+        },
+        {
+          "subreddit": "AnimeSakuga",
+          "tier": "R1",
+          "opinion_type": "expert_opinion",
+          "sub_type": "animation_craft",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Keyframe animation breakdowns, freelance animator identification, webgen style analysis.",
+          "url": "https://reddit.com/r/AnimeSakuga"
+        },
+        {
+          "subreddit": "animation",
+          "tier": "R2",
+          "opinion_type": "expert_opinion",
+          "sub_type": "practitioners",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Western/indie techniques, 2D vs 3D hybrid pipelines.",
+          "url": "https://reddit.com/r/animation"
+        },
+        {
+          "subreddit": "Animesuggest",
+          "tier": "R4",
+          "opinion_type": "discovery",
+          "set_type": "dynamic",
+          "confidence": "medium",
+          "filter_rule": "Recommendation engine only. Low reasoning.",
+          "url": "https://reddit.com/r/Animesuggest"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "Yuyucow",
+          "name": "Kevin Cirugeda (kViN)",
+          "tier": "X2",
+          "role": "Founder, Sakuga Blog / Anime Production Analyst",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "None",
+          "status": "active",
+          "url": "https://x.com/Yuyucow"
+        },
+        {
+          "handle": "SakugaBlog",
+          "name": "Sakuga Blog",
+          "tier": "X2",
+          "role": "Animation Research Publication",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "None",
+          "status": "active",
+          "url": "https://x.com/SakugaBlog"
+        },
+        {
+          "handle": "frog_kun",
+          "name": "Kim Morrissy",
+          "tier": "X2",
+          "role": "Journalist & Translator, Anime News Network",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Freelance translator for Japanese publishers",
+          "status": "active",
+          "url": "https://x.com/frog_kun"
+        },
+        {
+          "handle": "worldofcrap",
+          "name": "Justin Sevakis",
+          "tier": "X1",
+          "role": "CEO MediaOCD / Founder, Anime News Network",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Disc authoring & mastering vendor (MediaOCD)",
+          "status": "active",
+          "url": "https://x.com/worldofcrap"
+        },
+        {
+          "handle": "amidamidi",
+          "name": "Amid Amidi",
+          "tier": "X2",
+          "role": "Founder, Cartoon Brew / Animation Historian",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "conflict": "None",
+          "status": "active",
+          "url": "https://x.com/amidamidi"
+        },
+        {
+          "handle": "MangaMoguraRE",
+          "name": "Manga Mogura RE",
+          "tier": "X4",
+          "role": "Japanese Manga & Anime News Radar",
+          "opinion_type": "discovery",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "None",
+          "status": "active",
+          "url": "https://x.com/MangaMoguraRE"
+        },
+        {
+          "handle": "bahi_jd",
+          "name": "Bahi JD",
+          "tier": "X3",
+          "role": "Keyframe Animator / Director",
+          "opinion_type": "expert_opinion",
+          "set_type": "follow",
+          "confidence": "medium",
+          "conflict": "Active industry animator",
+          "status": "active",
+          "url": "https://x.com/bahi_jd"
+        },
+        {
+          "handle": "anitrendz",
+          "name": "Anime Trending",
+          "tier": "X4",
+          "role": "Seasonal Charts & Demographic Polling",
+          "opinion_type": "discovery",
+          "set_type": "follow",
+          "confidence": "medium",
+          "conflict": "None",
+          "status": "active",
+          "url": "https://x.com/anitrendz"
+        }
+      ],
+      "bluesky": [
+        {
+          "handle": "worldofcrap.bsky.social",
+          "name": "Justin Sevakis",
+          "did": "did:plc:x5bgezk3fyycosx3zifricj3",
+          "tier": "X1",
+          "role": "Founder ANN / CEO MediaOCD",
+          "url": "https://bsky.app/profile/worldofcrap.bsky.social",
+          "endpoint_xrpc": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=worldofcrap.bsky.social",
+          "endpoint_rss": "https://bsky.app/profile/worldofcrap.bsky.social/rss"
+        }
+      ],
+      "substack_and_newsletters": [
+        {
+          "title": "Sakuga Blog",
+          "author": "Kevin Cirugeda (kViN)",
+          "tier": "X2",
+          "platform": "wordpress_rss",
+          "feed_url": "https://blog.sakugabooru.com/feed/",
+          "web_url": "https://blog.sakugabooru.com/"
+        },
+        {
+          "title": "Cartoon Brew",
+          "author": "Amid Amidi",
+          "tier": "X2",
+          "platform": "custom_rss",
+          "feed_url": "https://www.cartoonbrew.com/feed",
+          "web_url": "https://www.cartoonbrew.com"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Content Controversies and Audience Backlash",
+      "slug": "controversies_backlash",
+      "description": "Distinguishing organic audience revolt from coordinated partisan review-bombing and media rage-bait.",
+      "recommended_permanent_set": [
+        "r/OutOfTheLoop",
+        "r/HobbyDrama",
+        "r/SubredditDrama",
+        "@broderick",
+        "@doctorow",
+        "@katienotopoulos",
+        "@TaylorLorenz"
+      ],
+      "dynamic_discovery_rules": "Resolve fandom vs anti-fandom subreddits. For craft issues, pull matching craft subs (r/VFX, r/gamedev, r/Screenwriting) where 'why' gets answered.",
+      "reddit": [
+        {
+          "subreddit": "OutOfTheLoop",
+          "tier": "R3",
+          "opinion_type": "public_reaction",
+          "sub_type": "explanatory",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "High-signal crowdsourced context. Top-voted answers give neutral summaries.",
+          "url": "https://reddit.com/r/OutOfTheLoop"
+        },
+        {
+          "subreddit": "HobbyDrama",
+          "tier": "R2",
+          "opinion_type": "public_reaction",
+          "sub_type": "retrospective_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Exceptional long-form post-mortems. High signal once controversy matures.",
+          "url": "https://reddit.com/r/HobbyDrama"
+        },
+        {
+          "subreddit": "SubredditDrama",
+          "tier": "R4",
+          "opinion_type": "discovery",
+          "sub_type": "conflict_detection",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Real-time conflict detection radar. Do not sample for sentiment reasoning.",
+          "url": "https://reddit.com/r/SubredditDrama"
+        },
+        {
+          "subreddit": "saltierthancrait",
+          "tier": "R4",
+          "opinion_type": "partisan_mobilization",
+          "set_type": "dynamic",
+          "confidence": "medium",
+          "filter_rule": "WARNING: Never sample as general consensus. Tag as [Mobilization Campaign].",
+          "url": "https://reddit.com/r/saltierthancrait"
+        },
+        {
+          "subreddit": "KotakuInAction",
+          "tier": "R4",
+          "opinion_type": "partisan_mobilization",
+          "set_type": "dynamic",
+          "confidence": "medium",
+          "filter_rule": "WARNING: Coordinated culture-war campaign detection only.",
+          "url": "https://reddit.com/r/KotakuInAction"
+        },
+        {
+          "subreddit": "Gamingcirclejerk",
+          "tier": "R4",
+          "opinion_type": "partisan_mobilization",
+          "set_type": "dynamic",
+          "confidence": "medium",
+          "filter_rule": "WARNING: Counter-mobilization parody hub.",
+          "url": "https://reddit.com/r/Gamingcirclejerk"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "broderick",
+          "name": "Ryan Broderick",
+          "tier": "X2",
+          "role": "Internet Culture Analyst / Garbage Day",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "conflict": "None",
+          "status": "active",
+          "url": "https://x.com/broderick"
+        },
+        {
+          "handle": "doctorow",
+          "name": "Cory Doctorow",
+          "tier": "X2",
+          "role": "Platform Monopolization Analyst / Author",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "EFF activist / Digital rights advocate",
+          "status": "active",
+          "url": "https://x.com/doctorow"
+        },
+        {
+          "handle": "katienotopoulos",
+          "name": "Katie Notopoulos",
+          "tier": "X4",
+          "role": "Internet Culture Reporter",
+          "opinion_type": "discovery",
+          "set_type": "follow",
+          "confidence": "medium",
+          "conflict": "None",
+          "status": "active",
+          "url": "https://x.com/katienotopoulos"
+        },
+        {
+          "handle": "TaylorLorenz",
+          "name": "Taylor Lorenz",
+          "tier": "X4",
+          "role": "Author & Reporter, User Magazine",
+          "opinion_type": "discovery",
+          "set_type": "follow",
+          "confidence": "medium",
+          "conflict": "None",
+          "status": "active",
+          "url": "https://x.com/TaylorLorenz"
+        }
+      ],
+      "bluesky": [
+        {
+          "handle": "broderick.bsky.social",
+          "name": "Ryan Broderick",
+          "did": "did:plc:muv7fcdmfbekhykhnas5lpj5",
+          "tier": "X2",
+          "role": "Publisher, Garbage Day",
+          "url": "https://bsky.app/profile/broderick.bsky.social",
+          "endpoint_xrpc": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=broderick.bsky.social",
+          "endpoint_rss": "https://bsky.app/profile/broderick.bsky.social/rss"
+        },
+        {
+          "handle": "doctorow.pluralistic.net",
+          "name": "Cory Doctorow",
+          "did": "did:web:pluralistic.net",
+          "tier": "X2",
+          "role": "Author, Pluralistic",
+          "url": "https://bsky.app/profile/doctorow.pluralistic.net",
+          "endpoint_xrpc": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=doctorow.pluralistic.net",
+          "endpoint_rss": "https://bsky.app/profile/doctorow.pluralistic.net/rss"
+        },
+        {
+          "handle": "taylorlorenz.bsky.social",
+          "name": "Taylor Lorenz",
+          "did": "did:plc:wo3lxbcfvdptzxyvq3qt2rgj",
+          "tier": "X4",
+          "role": "Publisher, User Mag",
+          "url": "https://bsky.app/profile/taylorlorenz.bsky.social",
+          "endpoint_xrpc": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=taylorlorenz.bsky.social",
+          "endpoint_rss": "https://bsky.app/profile/taylorlorenz.bsky.social/rss"
+        }
+      ],
+      "substack_and_newsletters": [
+        {
+          "title": "User Magazine",
+          "author": "Taylor Lorenz",
+          "tier": "X4",
+          "platform": "substack",
+          "feed_url": "https://www.usermag.co/feed",
+          "web_url": "https://www.usermag.co"
+        },
+        {
+          "title": "Pluralistic",
+          "author": "Cory Doctorow",
+          "tier": "X2",
+          "platform": "custom_rss",
+          "feed_url": "https://pluralistic.net/feed/",
+          "web_url": "https://pluralistic.net"
+        },
+        {
+          "title": "Garbage Day",
+          "author": "Ryan Broderick",
+          "tier": "X2",
+          "platform": "beehiiv",
+          "feed_url": "https://rss.beehiiv.com/feeds/owMwaGYU36.xml",
+          "web_url": "https://www.garbageday.email"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Streaming Platform Changes",
+      "slug": "streaming_platform_changes",
+      "description": "Subscription price hikes, password sharing bans, library tax write-downs, and CDN infrastructure limits.",
+      "recommended_permanent_set": [
+        "r/cordcutters",
+        "r/Piracy",
+        "r/DataHoarder",
+        "@danrayburn",
+        "@RichLightShed",
+        "@eshap",
+        "@awolk",
+        "@doctorow"
+      ],
+      "dynamic_discovery_rules": "Resolve platform subreddits (r/netflix, r/Hulu, r/DisneyPlus, r/PrimeVideo, r/Roku). For international changes, pull country-specific subreddits.",
+      "reddit": [
+        {
+          "subreddit": "cordcutters",
+          "tier": "R2",
+          "opinion_type": "public_reaction",
+          "sub_type": "customer_economics",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Consumer analysis of price hikes, bundle fragmentation, OTA alternatives.",
+          "url": "https://reddit.com/r/cordcutters"
+        },
+        {
+          "subreddit": "netflix",
+          "tier": "R3",
+          "opinion_type": "public_reaction",
+          "set_type": "dynamic",
+          "confidence": "medium",
+          "filter_rule": "Firsthand bug reports, UI degradation, regional price hikes.",
+          "url": "https://reddit.com/r/netflix"
+        },
+        {
+          "subreddit": "Piracy",
+          "tier": "R3",
+          "opinion_type": "public_reaction",
+          "sub_type": "leading_economic_indicator",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "filter_rule": "Leading indicator: Surge in piracy activity correlates directly with streaming subscription fatigue and price hikes.",
+          "url": "https://reddit.com/r/Piracy"
+        },
+        {
+          "subreddit": "DataHoarder",
+          "tier": "R2",
+          "opinion_type": "public_reaction",
+          "sub_type": "archival_preservation",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "filter_rule": "Firsthand reaction to catalog removals and tax write-off purges.",
+          "url": "https://reddit.com/r/DataHoarder"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "danrayburn",
+          "name": "Dan Rayburn",
+          "tier": "X1",
+          "role": "Streaming CDN & Infrastructure Analyst",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Consults for streaming platforms and CDN providers",
+          "status": "active",
+          "url": "https://x.com/danrayburn"
+        },
+        {
+          "handle": "eshap",
+          "name": "Evan Shapiro",
+          "tier": "X2",
+          "role": "Media Cartographer / Conglomerate Analyst",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "conflict": "Consulting advisory clients",
+          "status": "active",
+          "url": "https://x.com/eshap"
+        },
+        {
+          "handle": "awolk",
+          "name": "Alan Wolk",
+          "tier": "X2",
+          "role": "Lead Analyst, TVREV",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "conflict": "Consults for FAST/OEM ad platforms",
+          "status": "active",
+          "url": "https://x.com/awolk"
+        },
+        {
+          "handle": "cordcuttersnews",
+          "name": "Cord Cutters News",
+          "tier": "X4",
+          "role": "Consumer Deal & Platform Aggregator",
+          "opinion_type": "discovery",
+          "set_type": "follow",
+          "confidence": "medium",
+          "conflict": "Affiliate commissions",
+          "status": "active",
+          "url": "https://x.com/cordcuttersnews"
+        }
+      ],
+      "bluesky": [
+        {
+          "handle": "awolk.bsky.social",
+          "name": "Alan Wolk",
+          "did": "did:plc:x3n2i6u2l3ycfbqukrvqchw3",
+          "tier": "X2",
+          "role": "Lead Analyst, TVREV",
+          "url": "https://bsky.app/profile/awolk.bsky.social",
+          "endpoint_xrpc": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=awolk.bsky.social",
+          "endpoint_rss": "https://bsky.app/profile/awolk.bsky.social/rss"
+        }
+      ],
+      "substack_and_newsletters": [
+        {
+          "title": "Media War & Peace",
+          "author": "Evan Shapiro",
+          "tier": "X2",
+          "platform": "substack",
+          "feed_url": "https://eshap.substack.com/feed",
+          "web_url": "https://eshap.substack.com"
+        },
+        {
+          "title": "TVREV",
+          "author": "Alan Wolk",
+          "tier": "X2",
+          "platform": "custom_rss",
+          "feed_url": "https://tvrev.com/?format=rss",
+          "web_url": "https://tvrev.com"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "YouTube and Creator Economy",
+      "slug": "youtube_creator_economy",
+      "description": "Algorithmic shifts, RPM revenue volatility, sponsorship scandals, and platform labor economics.",
+      "recommended_permanent_set": [
+        "r/PartneredYoutube",
+        "r/NewTubers",
+        "r/Twitch",
+        "r/LivestreamFail",
+        "@MattGielen",
+        "@PaddyG96",
+        "@milkkarten",
+        "@hankgreen",
+        "@ColinandSamir",
+        "@coffeebreak_YT",
+        "@jlouderb",
+        "@petergyang",
+        "@tubefilter"
+      ],
+      "dynamic_discovery_rules": "Resolve individual creator subreddits and Discord-adjacent communities. For monetization shifts, monitor r/PartneredYoutube within 12 hours.",
+      "reddit": [
+        {
+          "subreddit": "PartneredYoutube",
+          "tier": "R1",
+          "opinion_type": "expert_opinion",
+          "sub_type": "monetized_operators",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Monetized creators only. Immediate sensor for RPM drops, AdSense invalid traffic bugs, copyright strike abuses.",
+          "url": "https://reddit.com/r/PartneredYoutube"
+        },
+        {
+          "subreddit": "NewTubers",
+          "tier": "R3",
+          "opinion_type": "public_reaction",
+          "sub_type": "aspiring_creators",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Understand common misconceptions among beginner creators. High noise.",
+          "url": "https://reddit.com/r/NewTubers"
+        },
+        {
+          "subreddit": "youtube",
+          "tier": "R3",
+          "opinion_type": "public_reaction",
+          "sub_type": "general_viewers",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "General audience outrage against adblock restrictions, UI redesigns, video player regressions.",
+          "url": "https://reddit.com/r/youtube"
+        },
+        {
+          "subreddit": "Twitch",
+          "tier": "R2",
+          "opinion_type": "public_reaction",
+          "sub_type": "streamers",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Streamer subscription splits, platform policy enforcement.",
+          "url": "https://reddit.com/r/Twitch"
+        },
+        {
+          "subreddit": "LivestreamFail",
+          "tier": "R3",
+          "opinion_type": "discovery",
+          "sub_type": "creator_incidents",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Real-time clip discovery of streamer incidents, contractual feuds, and platform controversies.",
+          "url": "https://reddit.com/r/LivestreamFail"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "MattGielen",
+          "name": "Matt Gielen",
+          "tier": "X1",
+          "role": "CEO Little Monster Media Co. / YouTube Algorithmic Analyst",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "conflict": "Consulting agency clients",
+          "status": "active",
+          "url": "https://x.com/MattGielen"
+        },
+        {
+          "handle": "PaddyG96",
+          "name": "Paddy Galloway",
+          "tier": "X1",
+          "role": "YouTube Strategist",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Advises MrBeast and top creators; protects client reputations",
+          "status": "active",
+          "url": "https://x.com/PaddyG96"
+        },
+        {
+          "handle": "milkkarten",
+          "name": "Rachel Karten",
+          "tier": "X2",
+          "role": "Social Strategist / Publisher, Link in Bio",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "conflict": "None",
+          "status": "active",
+          "url": "https://x.com/milkkarten"
+        },
+        {
+          "handle": "hankgreen",
+          "name": "Hank Green",
+          "tier": "X3",
+          "role": "Co-Founder VidCon, DFTBA, Complexly",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Creator platform executive",
+          "status": "active",
+          "url": "https://x.com/hankgreen"
+        },
+        {
+          "handle": "ColinandSamir",
+          "name": "Colin and Samir",
+          "tier": "X3",
+          "role": "Publishers, The Colin and Samir Show",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "conflict": "Sponsorships and creator access",
+          "status": "active",
+          "url": "https://x.com/ColinandSamir"
+        },
+        {
+          "handle": "coffeebreak_YT",
+          "name": "Coffeezilla (Stephen Findeisen)",
+          "tier": "X3",
+          "role": "Investigative Creator / Fraud Auditor",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "None",
+          "status": "active",
+          "url": "https://x.com/coffeebreak_YT"
+        },
+        {
+          "handle": "jlouderb",
+          "name": "Jim Louderback",
+          "tier": "X2",
+          "role": "Ex-CEO VidCon / Publisher, Inside the Creator Economy",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "conflict": "Advises creator startups",
+          "status": "active",
+          "url": "https://x.com/jlouderb"
+        },
+        {
+          "handle": "petergyang",
+          "name": "Peter Yang",
+          "tier": "X2",
+          "role": "Platform Product Lead / Creator Economy Author",
+          "opinion_type": "expert_opinion",
+          "set_type": "follow",
+          "confidence": "medium",
+          "conflict": "Platform product management ties",
+          "status": "active",
+          "url": "https://x.com/petergyang"
+        },
+        {
+          "handle": "tubefilter",
+          "name": "Tubefilter",
+          "tier": "X4",
+          "role": "Creator Economy Trade Publication",
+          "opinion_type": "discovery",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Industry event and trade sponsor revenue",
+          "status": "active",
+          "url": "https://x.com/tubefilter"
+        }
+      ],
+      "bluesky": [
+        {
+          "handle": "hankgreen.bsky.social",
+          "name": "Hank Green",
+          "did": "did:plc:kqbyr4gqt6p2l57htlsa4nha",
+          "tier": "X3",
+          "role": "Co-founder VidCon / Complexly",
+          "url": "https://bsky.app/profile/hankgreen.bsky.social",
+          "endpoint_xrpc": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=hankgreen.bsky.social",
+          "endpoint_rss": "https://bsky.app/profile/hankgreen.bsky.social/rss"
+        },
+        {
+          "handle": "milkkarten.bsky.social",
+          "name": "Rachel Karten",
+          "did": "did:plc:5r2rswz33k6j73p4sfx23mzp",
+          "tier": "X2",
+          "role": "Publisher, Link in Bio",
+          "url": "https://bsky.app/profile/milkkarten.bsky.social",
+          "endpoint_xrpc": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=milkkarten.bsky.social",
+          "endpoint_rss": "https://bsky.app/profile/milkkarten.bsky.social/rss"
+        }
+      ],
+      "substack_and_newsletters": [
+        {
+          "title": "Link in Bio",
+          "author": "Rachel Karten",
+          "tier": "X2",
+          "platform": "substack",
+          "feed_url": "https://linkinbio.substack.com/feed",
+          "web_url": "https://linkinbio.substack.com"
+        },
+        {
+          "title": "Inside the Creator Economy",
+          "author": "Jim Louderback",
+          "tier": "X2",
+          "platform": "substack",
+          "feed_url": "https://insidethecreatoreconomy.substack.com/feed",
+          "web_url": "https://insidethecreatoreconomy.substack.com"
+        },
+        {
+          "title": "Creator Economy",
+          "author": "Peter Yang",
+          "tier": "X2",
+          "platform": "substack",
+          "feed_url": "https://creatoreconomy.so/feed",
+          "web_url": "https://creatoreconomy.so"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Box Office and Audience Performance",
+      "slug": "box_office_performance",
+      "description": "Theatrical receipts, hold multipliers, production budget amortization, and international territory splits.",
+      "recommended_permanent_set": [
+        "r/boxoffice",
+        "@BoxOfficeTheory",
+        "@PDergarabedian",
+        "@ScottMendelson",
+        "@ERCboxoffice"
+      ],
+      "dynamic_discovery_rules": "Fanbase subreddits during opening weekend to observe sentiment shifts and goalpost-moving. Resolve international tracking for non-English territories.",
+      "reddit": [
+        {
+          "subreddit": "boxoffice",
+          "tier": "R2",
+          "opinion_type": "public_reaction",
+          "sub_type": "predictive_modeling",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Target 'Weekend Actuals' and daily pre-sale theater tracker comps. Beware stan wars brigading.",
+          "url": "https://reddit.com/r/boxoffice"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "BoxOfficeTheory",
+          "name": "Shawn Robbins / Box Office Theory",
+          "tier": "X2",
+          "role": "Director of Analytics (Movies), Fandango / Founder Box Office Theory",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Fandango ticket-seller corporate conflict. Must verify upside claims with secondary sources.",
+          "status": "active",
+          "url": "https://x.com/BoxOfficeTheory"
+        },
+        {
+          "handle": "PDergarabedian",
+          "name": "Paul Dergarabedian",
+          "tier": "X2",
+          "role": "Senior Media Analyst, Comscore",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "conflict": "Comscore data vendor relationship with theater circuits",
+          "status": "active",
+          "url": "https://x.com/PDergarabedian"
+        },
+        {
+          "handle": "ScottMendelson",
+          "name": "Scott Mendelson",
+          "tier": "X2",
+          "role": "Box Office Columnist, Puck / The Outside Scoop",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "conflict": "None",
+          "status": "active",
+          "url": "https://x.com/ScottMendelson"
+        },
+        {
+          "handle": "ERCboxoffice",
+          "name": "Exhibitor Relations Co.",
+          "tier": "X4",
+          "role": "Box Office Data Vendor / Fast Estimates",
+          "opinion_type": "discovery",
+          "set_type": "follow",
+          "confidence": "medium",
+          "conflict": "Exhibitor relations trade incentives",
+          "status": "active",
+          "url": "https://x.com/ERCboxoffice"
+        }
+      ],
+      "bluesky": [
+        {
+          "handle": "ercboxoffice.bsky.social",
+          "name": "Exhibitor Relations Co.",
+          "did": "did:plc:l2qwh2dud74b4o72iynvuxv5",
+          "tier": "X4",
+          "role": "Box Office Tracking",
+          "url": "https://bsky.app/profile/ercboxoffice.bsky.social",
+          "endpoint_xrpc": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=ercboxoffice.bsky.social",
+          "endpoint_rss": "https://bsky.app/profile/ercboxoffice.bsky.social/rss"
+        },
+        {
+          "handle": "scottmendelson.bsky.social",
+          "name": "Scott Mendelson",
+          "did": "did:plc:x3a3x77kkw54z2g5g7i4cvc3",
+          "tier": "X2",
+          "role": "Box Office Analyst",
+          "url": "https://bsky.app/profile/scottmendelson.bsky.social",
+          "endpoint_xrpc": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=scottmendelson.bsky.social",
+          "endpoint_rss": "https://bsky.app/profile/scottmendelson.bsky.social/rss"
+        }
+      ],
+      "substack_and_newsletters": [
+        {
+          "title": "Shawn Robbins @ Box Office Theory",
+          "author": "Shawn Robbins",
+          "tier": "X2",
+          "platform": "substack",
+          "feed_url": "https://boxofficetheory.substack.com/feed",
+          "web_url": "https://boxofficetheory.substack.com"
+        },
+        {
+          "title": "The Outside Scoop",
+          "author": "Scott Mendelson",
+          "tier": "X2",
+          "platform": "substack",
+          "feed_url": "https://scottmendelson.substack.com/feed",
+          "web_url": "https://scottmendelson.substack.com"
+        },
+        {
+          "title": "Franchise Entertainment Research",
+          "author": "David A. Gross",
+          "tier": "X2",
+          "platform": "newsletter_distribution",
+          "web_url": "https://franchisere.com"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Games and Interactive Entertainment",
+      "slug": "games_interactive_entertainment",
+      "description": "Game engine transitions, studio closures, review discrepancies, monetization systems, and platform sales data.",
+      "recommended_permanent_set": [
+        "r/Games",
+        "r/truegaming",
+        "r/patientgamers",
+        "r/pcgaming",
+        "r/gamedev",
+        "@MatPiscatella",
+        "@ZhugeEX",
+        "@serkantoto",
+        "@joosterizer",
+        "@tha_rami",
+        "@jasonschreier",
+        "@stephentotilo"
+      ],
+      "dynamic_discovery_rules": "Title-specific subreddits for patch sentiment. For layoffs or studio closures, follow individual developers directly from game credits.",
+      "reddit": [
+        {
+          "subreddit": "Games",
+          "tier": "R2",
+          "opinion_type": "public_reaction",
+          "sub_type": "curated_news",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Mandatory 'Review Megathread' compilation. Strict moderation prevents low-effort memes.",
+          "url": "https://reddit.com/r/Games"
+        },
+        {
+          "subreddit": "truegaming",
+          "tier": "R2",
+          "opinion_type": "public_reaction",
+          "sub_type": "long_form_criticism",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Mechanics, ludonarrative design, structural game critique.",
+          "url": "https://reddit.com/r/truegaming"
+        },
+        {
+          "subreddit": "patientgamers",
+          "tier": "R2",
+          "opinion_type": "public_reaction",
+          "sub_type": "post_hype_reassessment",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Invaluable for post-hype reality checks (6-24 months after launch when marketing buzz is gone).",
+          "url": "https://reddit.com/r/patientgamers"
+        },
+        {
+          "subreddit": "pcgaming",
+          "tier": "R3",
+          "opinion_type": "public_reaction",
+          "sub_type": "technical_ports",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Technical diagnostics: shader compilation stutters, Denuvo DRM performance drag, broken PC ports.",
+          "url": "https://reddit.com/r/pcgaming"
+        },
+        {
+          "subreddit": "gaming",
+          "tier": "R4",
+          "opinion_type": "discovery",
+          "set_type": "dynamic",
+          "confidence": "high",
+          "filter_rule": "Meme hub and viral breakout radar. Zero explanatory analysis.",
+          "url": "https://reddit.com/r/gaming"
+        },
+        {
+          "subreddit": "gamedev",
+          "tier": "R1",
+          "opinion_type": "expert_opinion",
+          "sub_type": "engine_practitioners",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Working developers. Unvarnished insight into Unreal Engine 5 overhead, Unity pricing, and publisher milestones.",
+          "url": "https://reddit.com/r/gamedev"
+        },
+        {
+          "subreddit": "gamedesign",
+          "tier": "R2",
+          "opinion_type": "expert_opinion",
+          "sub_type": "design_theory",
+          "set_type": "dynamic",
+          "confidence": "medium",
+          "filter_rule": "Systems design, game economies, progression loops.",
+          "url": "https://reddit.com/r/gamedesign"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "MatPiscatella",
+          "name": "Mat Piscatella",
+          "tier": "X2",
+          "role": "Executive Director & Video Game Analyst, Circana",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Circana official data provider. Note: Primarily active on Bluesky.",
+          "status": "active",
+          "url": "https://x.com/MatPiscatella"
+        },
+        {
+          "handle": "ZhugeEX",
+          "name": "Daniel Ahmad",
+          "tier": "X2",
+          "role": "Director of Research & Insights, Niko Partners",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Niko Partners market research ties",
+          "status": "active",
+          "url": "https://x.com/ZhugeEX"
+        },
+        {
+          "handle": "serkantoto",
+          "name": "Serkan Toto",
+          "tier": "X2",
+          "role": "CEO, Kantan Games (Japan Market Analyst)",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "conflict": "Consultancy clients",
+          "status": "active",
+          "url": "https://x.com/serkantoto"
+        },
+        {
+          "handle": "michaelpachter",
+          "name": "Michael Pachter",
+          "tier": "X2",
+          "role": "Managing Director of Equity Research, Wedbush Securities",
+          "opinion_type": "expert_opinion",
+          "set_type": "follow",
+          "confidence": "high",
+          "conflict": "Wall Street financial positions on gaming equities",
+          "status": "active",
+          "url": "https://x.com/michaelpachter"
+        },
+        {
+          "handle": "joosterizer",
+          "name": "Joost van Dreunen",
+          "tier": "X2",
+          "role": "Professor of Video Game Economics, NYU Stern / Author of One Up",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "conflict": "None",
+          "status": "active",
+          "url": "https://x.com/joosterizer"
+        },
+        {
+          "handle": "tha_rami",
+          "name": "Rami Ismail",
+          "tier": "X1",
+          "role": "Independent Game Developer & Consultant",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Active game development and consulting contracts",
+          "status": "active",
+          "url": "https://x.com/tha_rami"
+        },
+        {
+          "handle": "mikeBithell",
+          "name": "Mike Bithell",
+          "tier": "X3",
+          "role": "Game Director / Studio Head, Bithell Games",
+          "opinion_type": "expert_opinion",
+          "set_type": "follow",
+          "confidence": "medium",
+          "conflict": "Active commercial studio head",
+          "status": "active",
+          "url": "https://x.com/mikeBithell"
+        },
+        {
+          "handle": "jasonschreier",
+          "name": "Jason Schreier",
+          "tier": "X2",
+          "role": "Investigative Reporter, Bloomberg",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "None",
+          "status": "active",
+          "url": "https://x.com/jasonschreier"
+        },
+        {
+          "handle": "stephentotilo",
+          "name": "Stephen Totilo",
+          "tier": "X2",
+          "role": "Publisher, Game File / Former Editor-in-Chief, Kotaku",
+          "opinion_type": "expert_opinion",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "None",
+          "status": "active",
+          "url": "https://x.com/stephentotilo"
+        },
+        {
+          "handle": "geoffkeighley",
+          "name": "Geoff Keighley",
+          "tier": "X4",
+          "role": "Producer & Host, The Game Awards / Summer Game Fest",
+          "opinion_type": "discovery",
+          "set_type": "follow",
+          "confidence": "high",
+          "conflict": "Massive corporate conflict: Events funded entirely by publisher marketing sponsorships.",
+          "status": "active",
+          "url": "https://x.com/geoffkeighley"
+        },
+        {
+          "handle": "Wario64",
+          "name": "Wario64",
+          "tier": "X4",
+          "role": "Aggregator (Deals, Pre-orders, Breaking Releases)",
+          "opinion_type": "discovery",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Affiliate monetization",
+          "status": "active",
+          "url": "https://x.com/Wario64"
+        }
+      ],
+      "bluesky": [
+        {
+          "handle": "matpiscatella.bsky.social",
+          "name": "Mat Piscatella",
+          "did": "did:plc:bhqrrxt7yyfpwguioa7rwa7x",
+          "tier": "X2",
+          "role": "Executive Director, Circana (PRIMARY PLATFORM)",
+          "url": "https://bsky.app/profile/matpiscatella.bsky.social",
+          "endpoint_xrpc": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=matpiscatella.bsky.social",
+          "endpoint_rss": "https://bsky.app/profile/matpiscatella.bsky.social/rss"
+        },
+        {
+          "handle": "jasonschreier.bsky.social",
+          "name": "Jason Schreier",
+          "did": "did:plc:2mkgbhbhqvappkkorf2bzyrp",
+          "tier": "X2",
+          "role": "Investigative Reporter, Bloomberg",
+          "url": "https://bsky.app/profile/jasonschreier.bsky.social",
+          "endpoint_xrpc": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=jasonschreier.bsky.social",
+          "endpoint_rss": "https://bsky.app/profile/jasonschreier.bsky.social/rss"
+        },
+        {
+          "handle": "stephentotilo.bsky.social",
+          "name": "Stephen Totilo",
+          "did": "did:plc:fs2pfwz4ohuc7nhlshklw55d",
+          "tier": "X2",
+          "role": "Publisher, Game File",
+          "url": "https://bsky.app/profile/stephentotilo.bsky.social",
+          "endpoint_xrpc": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=stephentotilo.bsky.social",
+          "endpoint_rss": "https://bsky.app/profile/stephentotilo.bsky.social/rss"
+        },
+        {
+          "handle": "ramiismail.com",
+          "name": "Rami Ismail",
+          "tier": "X1",
+          "role": "Independent Game Developer, Co-Founder Vlambeer",
+          "url": "https://bsky.app/profile/ramiismail.com",
+          "endpoint_xrpc": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=ramiismail.com",
+          "endpoint_rss": "https://bsky.app/profile/ramiismail.com/rss"
+        }
+      ],
+      "substack_and_newsletters": [
+        {
+          "title": "Game File",
+          "author": "Stephen Totilo",
+          "tier": "X2",
+          "platform": "substack",
+          "feed_url": "https://gamefile.news/feed",
+          "web_url": "https://www.gamefile.news"
+        },
+        {
+          "title": "SuperJoost Playlist",
+          "author": "Joost van Dreunen",
+          "tier": "X2",
+          "platform": "substack",
+          "feed_url": "https://superjoost.substack.com/feed",
+          "web_url": "https://superjoost.substack.com"
+        }
+      ]
+    }
+  ],
+  "retired_or_invalid_sources": [
+    {
+      "identifier": "@clmazin",
+      "name": "Craig Mazin",
+      "platform": "x_twitter",
+      "issue": "Account permanently deactivated in late 2022.",
+      "replacement": "Scriptnotes podcast RSS feed or WGA guild communications."
+    },
+    {
+      "identifier": "@Nibellion",
+      "name": "Nibellion",
+      "platform": "x_twitter",
+      "issue": "Account permanently retired on October 31, 2022. Locked and completely inactive.",
+      "replacement": "Wario64 (@Wario64) on X, or r/Games Review Megathreads."
+    },
+    {
+      "identifier": "@JustinSevakis",
+      "name": "Justin Sevakis",
+      "platform": "x_twitter",
+      "issue": "Incorrect handle. Justin Sevakis never used this handle on X.",
+      "replacement": "Correct handle is @worldofcrap on X and worldofcrap.bsky.social on Bluesky."
+    },
+    {
+      "identifier": "@paddygalloway1",
+      "name": "Paddy Galloway",
+      "platform": "x_twitter",
+      "issue": "Incorrect handle.",
+      "replacement": "Correct handle is @PaddyG96 on X."
+    },
+    {
+      "identifier": "@jloud",
+      "name": "Jim Louderback",
+      "platform": "x_twitter",
+      "issue": "Incorrect handle.",
+      "replacement": "Correct handle is @jlouderb on X and insidethecreatoreconomy.substack.com on Substack."
+    },
+    {
+      "identifier": "@joostvdreunen",
+      "name": "Joost van Dreunen",
+      "platform": "x_twitter",
+      "issue": "Incorrect handle.",
+      "replacement": "Correct handle is @joosterizer on X and superjoost.substack.com on Substack."
+    },
+    {
+      "identifier": "@TubefilterNews",
+      "name": "Tubefilter",
+      "platform": "x_twitter",
+      "issue": "Incorrect handle.",
+      "replacement": "Correct handle is @tubefilter on X."
+    },
+    {
+      "identifier": "@ShawnRobbins",
+      "name": "Shawn Robbins",
+      "platform": "x_twitter",
+      "issue": "No individual personal handle exists under this name for box office tracking.",
+      "replacement": "Use @BoxOfficeTheory on X and boxofficetheory.substack.com on Substack."
+    },
+    {
+      "identifier": "@sakugabooru",
+      "name": "Sakugabooru",
+      "platform": "x_twitter",
+      "issue": "No active official Twitter profile exists for the booru archive.",
+      "replacement": "Use @SakugaBlog on X and r/AnimeSakuga on Reddit."
+    },
+    {
+      "identifier": "r/sakuga",
+      "name": "r/sakuga",
+      "platform": "reddit",
+      "issue": "Dormant, restricted subreddit.",
+      "replacement": "Use r/AnimeSakuga on Reddit."
+    },
+    {
+      "identifier": "@johnaugust",
+      "name": "John August",
+      "platform": "x_twitter",
+      "issue": "Account permanently suspended on X.",
+      "replacement": "Use John August blog/Scriptnotes podcast feed at https://johnaugust.com/feed or johnaugust.bsky.social on Bluesky."
+    },
+    {
+      "identifier": "@MarkHarrisNYC",
+      "name": "Mark Harris",
+      "platform": "x_twitter",
+      "issue": "Account deleted / 404 on X.",
+      "replacement": "Use markharris.bsky.social on Bluesky."
+    },
+    {
+      "identifier": "@poniewozik",
+      "name": "James Poniewozik",
+      "platform": "x_twitter",
+      "issue": "Account protected / on Twitter hiatus.",
+      "replacement": "Use poniewozik.bsky.social on Bluesky."
+    },
+    {
+      "identifier": "@TheFienPrint",
+      "name": "Daniel Fienberg",
+      "platform": "x_twitter",
+      "issue": "Account protected / moved to Bluesky.",
+      "replacement": "Use thefienprint.bsky.social on Bluesky."
+    },
+    {
+      "identifier": "@amidamidi",
+      "name": "Amid Amidi",
+      "platform": "x_twitter",
+      "issue": "Personal account has 0 public posts.",
+      "replacement": "Use @cartoonbrew on X and https://www.cartoonbrew.com/feed on RSS."
+    },
+    {
+      "identifier": "@tha_rami",
+      "name": "Rami Ismail",
+      "platform": "x_twitter",
+      "issue": "Account protected / moved to Bluesky.",
+      "replacement": "Use ramiismail.com on Bluesky."
+    },
+    {
+      "identifier": "@jasonschreier",
+      "name": "Jason Schreier",
+      "platform": "x_twitter",
+      "issue": "Account protected / left Twitter for Bluesky.",
+      "replacement": "Use jasonschreier.bsky.social on Bluesky and Bloomberg articles."
+    },
+    {
+      "identifier": "@bahi_jd",
+      "name": "Bahi JD",
+      "platform": "x_twitter",
+      "issue": "Account deleted / 404 on X.",
+      "replacement": "Use r/AnimeSakuga on Reddit and @SakugaBlog on X."
+    },
+    {
+      "identifier": "812filmreviews.bsky.social",
+      "name": "Robert Daniels",
+      "platform": "bluesky",
+      "issue": "Bluesky handle returned 400 Bad Request (profile not found / renamed).",
+      "replacement": "Use verified active X handle @812filmreviews."
+    }
+  ],
+  "ingestion_policy_and_limits": {
+    "bluesky": {
+      "method": "AT Protocol Public XRPC AppView",
+      "endpoint_template": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor={handle}&limit=15",
+      "rate_limit": "3,000 requests per 5 minutes per IP (Unauthenticated)",
+      "check_interval_seconds": 900,
+      "edge_caching": "BunnyCDN (max-age=30)",
+      "user_agent": "EvinousIntelligence/1.0 (+https://evinous.com)"
+    },
+    "substack_and_rss": {
+      "method": "HTTP 304 Conditional RSS / Atom Parsing",
+      "rate_limit": "Enforced by Cloudflare Bot Management (~60 req/min burst ceiling from cloud IPs)",
+      "check_interval_seconds": 3600,
+      "conditional_headers": [
+        "If-None-Match (ETag)",
+        "If-Modified-Since"
+      ],
+      "beehiiv_canonical_resolution": "Custom-domain Beehiiv publications (e.g., theinsneider.com, garbageday.email) resolve canonical XML feeds directly via Beehiiv distribution network (https://rss.beehiiv.com/feeds/<feed_id>.xml) bypassing apex Turnstile and allowing micro instances to fetch with net/http.",
+      "puck_tls_impersonation": "For Puck News WordPress REST endpoints, micro instances utilize Go uTLS or curl_cffi Chrome 124 TLS handshake impersonation (<15MB RAM) or fall back to open Google News / Podcast RSS syndication without headless browsers.",
+      "user_agent": "Mozilla/5.0 (compatible; EvinousFeedBot/1.0; +https://evinous.com)"
+    },
+    "reddit": {
+      "method": "Reddit JSON API / Anonymous Mobile Guest Token",
+      "check_interval_seconds": 1800,
+      "rate_limit": "60 requests per minute per IP / token",
+      "target_filter": "Strict regex matching on curated thread titles (Megathreads, Review Threads, Episode Discussions)"
+    },
+    "x_twitter": {
+      "method": "FxTwitter / Syndication Gateway with Anti-Burst Throttle",
+      "check_interval_seconds": 3600,
+      "rate_delay_ms": 1500,
+      "cooldown_policy": "Skip syndication if tweet count watermark matches previous fetch."
+    }
+  }
+}

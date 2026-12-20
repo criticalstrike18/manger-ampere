@@ -1,0 +1,54 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  GOTOOLCHAIN: "auto"
+
+# 1. CI Stage: Builds ARM64 binary on GitLab CI runners
+build_ampere_binary:
+  stage: build
+  image: golang:alpine
+  script:
+    - mkdir -p bin
+    - CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -ldflags="-s -w" -o bin/manger-ampere ./cmd/manager
+  artifacts:
+    name: "manger-ampere-$CI_COMMIT_SHORT_SHA"
+    paths:
+      - bin/manger-ampere
+    expire_in: 7 days
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+# 2. CD Stage: Direct SSH deployment to Ampere (takes ~3 seconds)
+deploy_to_ampere:
+  stage: deploy
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache openssh-client bash
+    - eval $(ssh-agent -s)
+    - echo "$AMPERE_SSH_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - ssh-keyscan -H "$AMPERE_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
+  script:
+    - export REMOTE_USER=${AMPERE_USER:-ubuntu}
+    - export TARGET_DIR=/home/${REMOTE_USER}
+    - echo "Deploying to ${REMOTE_USER}@${AMPERE_HOST}:${TARGET_DIR}..."
+    - ssh -o StrictHostKeyChecking=no ${REMOTE_USER}@${AMPERE_HOST} "mkdir -p ${TARGET_DIR}/bin ${TARGET_DIR}/config/sources ${TARGET_DIR}/downloads"
+    - scp -o StrictHostKeyChecking=no bin/manger-ampere ${REMOTE_USER}@${AMPERE_HOST}:${TARGET_DIR}/bin/manger-ampere.new
+    - scp -r -o StrictHostKeyChecking=no config/sources/* ${REMOTE_USER}@${AMPERE_HOST}:${TARGET_DIR}/config/sources/
+    - scp -o StrictHostKeyChecking=no config/sources.json ${REMOTE_USER}@${AMPERE_HOST}:${TARGET_DIR}/config/sources.json
+    - scp -o StrictHostKeyChecking=no internal/db/schema.sql ${REMOTE_USER}@${AMPERE_HOST}:${TARGET_DIR}/schema.sql
+    - |
+      ssh -o StrictHostKeyChecking=no ${REMOTE_USER}@${AMPERE_HOST} "
+        chmod +x ${TARGET_DIR}/bin/manger-ampere.new &&
+        mv ${TARGET_DIR}/bin/manger-ampere.new ${TARGET_DIR}/bin/manger-ampere &&
+        sudo -u postgres psql -d evinous < ${TARGET_DIR}/schema.sql >/dev/null 2>&1 || true &&
+        sudo -u postgres psql -d evinous -c 'GRANT ALL ON SCHEMA public TO evinous; GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO evinous; GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO evinous;' >/dev/null 2>&1 || true &&
+        sudo systemctl restart manger-ampere &&
+        sudo systemctl is-active manger-ampere
+      "
+  rules:
+    - if: '$AMPERE_HOST && $AMPERE_SSH_KEY && $CI_COMMIT_BRANCH == "main"'
+      when: on_success

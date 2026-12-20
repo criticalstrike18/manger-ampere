@@ -1,0 +1,1817 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evinous Content Intelligence Source Registry (Software Vertical)",
+  "vertical": "content_software",
+  "version": "3.0.0",
+  "last_updated": "2026-09-22",
+  "core_law": {
+    "name": "The Zero-Opinion Drop Rule",
+    "description": "If an announcement, CVE, or release fails to generate either credible Expert Opinion or active Public/Practitioner Opinion within 12–24 hours, it is discarded as dead noise.",
+    "filter_logic": {
+      "no_expert_and_no_public": "DISCARD (Dead noise, unverified PR, unconfirmed rumor)",
+      "expert_opinion_alone": "QUALIFIES AS DEEP INTELLIGENCE (Technical/economic audit, postmortem)",
+      "public_opinion_alone": "QUALIFIES AS GROUND TRUTH (Consumer/developer reality, breaking incident)",
+      "both_expert_and_public": "S-TIER HEADLINE SIGNAL (Creates anchor story card with Tri-Partite perspective)"
+    }
+  },
+  "tier_key": {
+    "reddit": {
+      "R1": "Specialist, expert-heavy. Working engineers and core contributors dominate the comments.",
+      "R2": "Engaged technical community. Mixed professionals, requires flair filtering.",
+      "R3": "Broad practitioner sentiment. High volume, useful for sentiment delta, prone to dilution.",
+      "R4": "Discovery only or lead generation. Never cited as verified attribution."
+    },
+    "x_twitter": {
+      "X1": "Domain professional or project creator. Actively builds/maintains the technology.",
+      "X2": "Specialist analyst, economist, or leader. Publishes structured analysis with methodology.",
+      "X3": "Firsthand operator or affected practitioner. High authentic judgment.",
+      "X4": "Reporter, aggregator, or leak tracker. Discovery and lead detection only."
+    },
+    "bluesky": {
+      "X1": "Domain professional or maintainer active on the AT Protocol.",
+      "X2": "Specialist researcher or senior practitioner."
+    },
+    "rss_feeds": {
+      "Anchor_Release": "Official release notes, commit logs, or CVE feeds (Ground Truth Anchor).",
+      "Anchor_Blog": "Primary engineering blogs from hyperscalers, infra operators, or foundations.",
+      "Insider_Analysis": "Substack, Beehiiv, or independent technical essays with empirical data."
+    }
+  },
+  "archetypes": [
+    {
+      "id": 1,
+      "name": "Developer Tools & Frameworks",
+      "slug": "developer_tools_frameworks",
+      "description": "Frontend/backend frameworks, build systems, bundlers, editor tooling, and developer experience shifts.",
+      "recommended_permanent_set": [
+        "r/ExperiencedDevs",
+        "r/reactjs",
+        "r/neovim",
+        "r/webdev",
+        "@youyuxi",
+        "@charliermarsh",
+        "@Rich_Harris",
+        "@RyanCarniato",
+        "@jarredsumner",
+        "simonwillison.net",
+        "GitHub: react/releases.atom",
+        "GitHub: uv/releases.atom"
+      ],
+      "dynamic_discovery_rules": "On major framework version bumps (React, Vue, Svelte, Next.js), dynamically ingest framework subreddits. Filter out beginner 'help' and 'homework' flairs.",
+      "reddit": [
+        {
+          "subreddit": "ExperiencedDevs",
+          "tier": "R1",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "senior_practitioners",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Senior/staff level evaluation of tools and framework migration reality.",
+          "url": "https://reddit.com/r/ExperiencedDevs"
+        },
+        {
+          "subreddit": "reactjs",
+          "tier": "R1",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "framework_specialists",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Primary venue for React, Next.js, and RSC production adoption reality.",
+          "url": "https://reddit.com/r/reactjs"
+        },
+        {
+          "subreddit": "neovim",
+          "tier": "R1",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "tooling_internals",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "filter_rule": "Leading indicator for LSP, tree-sitter, and terminal editor tooling shifts.",
+          "url": "https://reddit.com/r/neovim"
+        },
+        {
+          "subreddit": "webdev",
+          "tier": "R2",
+          "opinion_type": "public_reaction",
+          "sub_type": "broad_practitioners",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Fastest place to see if framework releases broke production. Blacklist flair: 'beginner', 'help'.",
+          "url": "https://reddit.com/r/webdev"
+        },
+        {
+          "subreddit": "javascript",
+          "tier": "R2",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "language_tooling",
+          "set_type": "dynamic",
+          "confidence": "medium",
+          "filter_rule": "Runtimes, TC39 proposals, and bundler tooling changes.",
+          "url": "https://reddit.com/r/javascript"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "youyuxi",
+          "name": "Evan You",
+          "tier": "X1",
+          "role": "Creator of Vue and Vite; Founder of VoidZero",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Commercial interest in Vite and VoidZero toolchain",
+          "status": "active",
+          "url": "https://x.com/youyuxi"
+        },
+        {
+          "handle": "charliermarsh",
+          "name": "Charlie Marsh",
+          "tier": "X1",
+          "role": "Founder of Astral; Creator of Ruff and uv",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Direct commercial interest in Python tooling",
+          "status": "active",
+          "url": "https://x.com/charliermarsh"
+        },
+        {
+          "handle": "Rich_Harris",
+          "name": "Rich Harris",
+          "tier": "X1",
+          "role": "Creator of Svelte; Engineer at Vercel",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Vercel employment shapes hosting commentary",
+          "status": "active",
+          "url": "https://x.com/Rich_Harris"
+        },
+        {
+          "handle": "RyanCarniato",
+          "name": "Ryan Carniato",
+          "tier": "X1",
+          "role": "Creator of SolidJS",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Advocates for his reactivity model",
+          "status": "active",
+          "url": "https://x.com/RyanCarniato"
+        },
+        {
+          "handle": "jarredsumner",
+          "name": "Jarred Sumner",
+          "tier": "X1",
+          "role": "Creator of Bun",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Venture-funded runtime competition; benchmark marketing",
+          "status": "active",
+          "url": "https://x.com/jarredsumner"
+        },
+        {
+          "handle": "sebmarkbage",
+          "name": "Sebastian Markbåge",
+          "tier": "X1",
+          "role": "React Core Architect; Engineer at Vercel",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Vercel / React commercial alignment",
+          "status": "active",
+          "url": "https://x.com/sebmarkbage"
+        },
+        {
+          "handle": "SeaRyanC",
+          "name": "Ryan Cavanaugh",
+          "tier": "X1",
+          "role": "Engineering Lead for TypeScript at Microsoft",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Microsoft alignment",
+          "status": "active",
+          "url": "https://x.com/SeaRyanC"
+        },
+        {
+          "handle": "addyosmani",
+          "name": "Addy Osmani",
+          "tier": "X1",
+          "role": "Chrome Developer Experience Lead at Google",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Google / Chrome platform alignment",
+          "status": "active",
+          "url": "https://x.com/addyosmani"
+        }
+      ],
+      "bluesky": [
+        {
+          "handle": "simonwillison.net",
+          "name": "Simon Willison",
+          "tier": "X1",
+          "role": "Co-creator of Django; Creator of Datasette; LLM Tooling Researcher",
+          "url": "https://bsky.app/profile/simonwillison.net",
+          "endpoint_xrpc": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=simonwillison.net",
+          "endpoint_rss": "https://bsky.app/profile/simonwillison.net/rss"
+        },
+        {
+          "handle": "b0rk.jvns.ca",
+          "name": "Julia Evans",
+          "tier": "X1",
+          "role": "Systems Programmer, Debugging & Tooling Educator",
+          "url": "https://bsky.app/profile/b0rk.jvns.ca",
+          "endpoint_xrpc": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=b0rk.jvns.ca",
+          "endpoint_rss": "https://bsky.app/profile/b0rk.jvns.ca/rss"
+        }
+      ],
+      "substack_and_newsletters": [
+        {
+          "title": "React Releases (GitHub Atom)",
+          "author": "React Core Team",
+          "tier": "Anchor_Release",
+          "platform": "rss",
+          "feed_url": "https://github.com/facebook/react/releases.atom",
+          "web_url": "https://github.com/facebook/react/releases"
+        },
+        {
+          "title": "Astral uv Releases (GitHub Atom)",
+          "author": "Astral Software",
+          "tier": "Anchor_Release",
+          "platform": "rss",
+          "feed_url": "https://github.com/astral-sh/uv/releases.atom",
+          "web_url": "https://github.com/astral-sh/uv/releases"
+        },
+        {
+          "title": "Bun Releases (GitHub Atom)",
+          "author": "Jarred Sumner & Bun Team",
+          "tier": "Anchor_Release",
+          "platform": "rss",
+          "feed_url": "https://github.com/oven-sh/bun/releases.atom",
+          "web_url": "https://github.com/oven-sh/bun/releases"
+        },
+        {
+          "title": "Microsoft TypeScript Blog",
+          "author": "TypeScript Team",
+          "tier": "Anchor_Blog",
+          "platform": "rss",
+          "feed_url": "https://devblogs.microsoft.com/typescript/feed/",
+          "web_url": "https://devblogs.microsoft.com/typescript/"
+        },
+        {
+          "title": "Chrome Developers Blog",
+          "author": "Google Chrome Team",
+          "tier": "Anchor_Blog",
+          "platform": "rss",
+          "feed_url": "https://developer.chrome.com/feeds/blog.xml",
+          "web_url": "https://developer.chrome.com/blog"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Programming Languages, Compilers & Runtimes",
+      "slug": "languages_compilers_runtimes",
+      "description": "Language evolution, memory safety debates, compiler optimization, JIT, type systems, and standards committees.",
+      "recommended_permanent_set": [
+        "r/rust",
+        "r/cpp",
+        "r/ProgrammingLanguages",
+        "r/Compilers",
+        "r/golang",
+        "@clattner_llvm",
+        "@herbsutter",
+        "@BrianGoetz",
+        "@stephentoub",
+        "Mastodon: @gvanrossum@mastodon.social",
+        "Blog: blog.rust-lang.org/feed.xml"
+      ],
+      "dynamic_discovery_rules": "Ingest during major language releases or ISO/PEP/JEP standard ballots. Check compiler performance regression threads.",
+      "reddit": [
+        {
+          "subreddit": "rust",
+          "tier": "R1",
+          "opinion_type": "expert_opinion",
+          "sub_type": "systems_language",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Direct participation by compiler and library team members; primary venue for governance/borrow checker news.",
+          "url": "https://reddit.com/r/rust"
+        },
+        {
+          "subreddit": "cpp",
+          "tier": "R1",
+          "opinion_type": "expert_opinion",
+          "sub_type": "standards_committee",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "ISO committee members clarify proposals directly; memory safety vs performance debates.",
+          "url": "https://reddit.com/r/cpp"
+        },
+        {
+          "subreddit": "ProgrammingLanguages",
+          "tier": "R1",
+          "opinion_type": "expert_opinion",
+          "sub_type": "language_design",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Deepest theoretical discussion of type systems, parsing semantics, and language design rationale.",
+          "url": "https://reddit.com/r/ProgrammingLanguages"
+        },
+        {
+          "subreddit": "Compilers",
+          "tier": "R1",
+          "opinion_type": "expert_opinion",
+          "sub_type": "compiler_engineers",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "filter_rule": "LLVM/GCC internals, code generation, JIT, optimization passes.",
+          "url": "https://reddit.com/r/Compilers"
+        },
+        {
+          "subreddit": "golang",
+          "tier": "R2",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "backend_systems",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Go runtime, concurrency primitives, GC latency, toolchain changes.",
+          "url": "https://reddit.com/r/golang"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "clattner_llvm",
+          "name": "Chris Lattner",
+          "tier": "X1",
+          "role": "Creator of LLVM, Clang, Swift, MLIR; CEO of Modular",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Commercial interest in Mojo and Modular stack",
+          "status": "active",
+          "url": "https://x.com/clattner_llvm"
+        },
+        {
+          "handle": "herbsutter",
+          "name": "Herb Sutter",
+          "tier": "X1",
+          "role": "Chair of ISO C++ Standards Committee; Microsoft",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Institutional standards positioning on memory safety",
+          "status": "active",
+          "url": "https://x.com/herbsutter"
+        },
+        {
+          "handle": "BrianGoetz",
+          "name": "Brian Goetz",
+          "tier": "X1",
+          "role": "Java Language Architect at Oracle",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Oracle alignment",
+          "status": "active",
+          "url": "https://x.com/BrianGoetz"
+        },
+        {
+          "handle": "stephentoub",
+          "name": "Stephen Toub",
+          "tier": "X1",
+          "role": "Partner Engineer on .NET at Microsoft",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Microsoft alignment",
+          "status": "active",
+          "url": "https://x.com/stephentoub"
+        },
+        {
+          "handle": "fasterthanlime",
+          "name": "Amos Wenger",
+          "tier": "X1",
+          "role": "Systems Programmer and Technical Writer",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "None (reader-funded)",
+          "status": "active",
+          "url": "https://x.com/fasterthanlime"
+        },
+        {
+          "handle": "lemire",
+          "name": "Daniel Lemire",
+          "tier": "X1",
+          "role": "Computer Science Professor; Performance Researcher",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Academic publication incentives",
+          "status": "active",
+          "url": "https://x.com/lemire"
+        },
+        {
+          "handle": "josevalim",
+          "name": "José Valim",
+          "tier": "X1",
+          "role": "Creator of Elixir",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Commercial interest in Elixir ecosystem",
+          "status": "active",
+          "url": "https://x.com/josevalim"
+        }
+      ],
+      "bluesky": [
+        {
+          "handle": "nikomatsakis.bsky.social",
+          "name": "Niko Matsakis",
+          "tier": "X1",
+          "role": "Rust Language Team Lead; Type System & Borrow Checker Architect",
+          "url": "https://bsky.app/profile/nikomatsakis.bsky.social",
+          "endpoint_xrpc": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=nikomatsakis.bsky.social",
+          "endpoint_rss": "https://bsky.app/profile/nikomatsakis.bsky.social/rss"
+        },
+        {
+          "handle": "steveklabnik.com",
+          "name": "Steve Klabnik",
+          "tier": "X1",
+          "role": "Rust Core Team Alumnus; Author of The Rust Book",
+          "url": "https://bsky.app/profile/steveklabnik.com",
+          "endpoint_xrpc": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=steveklabnik.com",
+          "endpoint_rss": "https://bsky.app/profile/steveklabnik.com/rss"
+        }
+      ],
+      "substack_and_newsletters": [
+        {
+          "title": "Rust Official Blog & Release Notes",
+          "author": "Rust Release Team",
+          "tier": "Anchor_Release",
+          "platform": "rss",
+          "feed_url": "https://blog.rust-lang.org/feed.xml",
+          "web_url": "https://blog.rust-lang.org"
+        },
+        {
+          "title": "The Go Blog (Releases & Runtimes)",
+          "author": "Go Team at Google",
+          "tier": "Anchor_Release",
+          "platform": "rss",
+          "feed_url": "https://go.dev/blog/feed.atom",
+          "web_url": "https://go.dev/blog"
+        },
+        {
+          "title": "Python Insider (CPython Release Team)",
+          "author": "Python Core Developers",
+          "tier": "Anchor_Release",
+          "platform": "rss",
+          "feed_url": "https://pythoninsider.blogspot.com/feeds/posts/default",
+          "web_url": "https://pythoninsider.blogspot.com"
+        },
+        {
+          "title": "Microsoft .NET Blog",
+          "author": ".NET Engineering Team",
+          "tier": "Anchor_Blog",
+          "platform": "rss",
+          "feed_url": "https://devblogs.microsoft.com/dotnet/feed/",
+          "web_url": "https://devblogs.microsoft.com/dotnet/"
+        },
+        {
+          "title": "Guido van Rossum (Mastodon RSS)",
+          "author": "Guido van Rossum",
+          "tier": "X1",
+          "platform": "rss",
+          "feed_url": "https://mastodon.social/@gvanrossum.rss",
+          "web_url": "https://mastodon.social/@gvanrossum"
+        },
+        {
+          "title": "Brett Cannon - Snarky.ca (Python Architecture)",
+          "author": "Brett Cannon",
+          "tier": "X1",
+          "platform": "rss",
+          "feed_url": "https://snarky.ca/rss/",
+          "web_url": "https://snarky.ca"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Open Source Projects & Ecosystems",
+      "slug": "opensource_ecosystems",
+      "description": "Licensing controversies, forks, maintainer sustainability, open-core monetization, and Linux kernel governance.",
+      "recommended_permanent_set": [
+        "r/opensource",
+        "r/linux",
+        "r/selfhosted",
+        "@bagder",
+        "@FiloSottile",
+        "@PeterZaitsev",
+        "@feross",
+        "Mastodon: @gregkh@social.kernel.org",
+        "RSS: github.blog/changelog/feed"
+      ],
+      "dynamic_discovery_rules": "Trigger on relicensing events (BSL, SSPL, AGPL, forks). Pair maintainer claims with package registry dependency metrics.",
+      "reddit": [
+        {
+          "subreddit": "opensource",
+          "tier": "R2",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "licensing_governance",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "filter_rule": "Licensing changes, governance disputes, project sustainability.",
+          "url": "https://reddit.com/r/opensource"
+        },
+        {
+          "subreddit": "linux",
+          "tier": "R2",
+          "opinion_type": "public_reaction",
+          "sub_type": "kernel_distro",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Upstream kernel and major distribution announcements.",
+          "url": "https://reddit.com/r/linux"
+        },
+        {
+          "subreddit": "selfhosted",
+          "tier": "R2",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "operator_migration",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Fastest community to react to license changes and pricing moves with immediate migration alternatives.",
+          "url": "https://reddit.com/r/selfhosted"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "bagder",
+          "name": "Daniel Stenberg",
+          "tier": "X1",
+          "role": "Creator and Lead Maintainer of curl",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Strong public positions on bug-bounty and bogus CVE reports",
+          "status": "active",
+          "url": "https://x.com/bagder"
+        },
+        {
+          "handle": "FiloSottile",
+          "name": "Filippo Valsorda",
+          "tier": "X1",
+          "role": "Open Source Cryptographer; formerly Go Cryptography Lead",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Corporate retainer funding for maintenance (disclosed)",
+          "status": "active",
+          "url": "https://x.com/FiloSottile"
+        },
+        {
+          "handle": "PeterZaitsev",
+          "name": "Peter Zaitsev",
+          "tier": "X1",
+          "role": "Founder of Percona; Open Source Database Advocate",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Commercial interest in databases remaining openly licensed",
+          "status": "active",
+          "url": "https://x.com/PeterZaitsev"
+        },
+        {
+          "handle": "feross",
+          "name": "Feross Aboukhadijeh",
+          "tier": "X1",
+          "role": "Founder of Socket; Prolific npm Maintainer",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Commercial interest in supply-chain security scanning",
+          "status": "active",
+          "url": "https://x.com/feross"
+        },
+        {
+          "handle": "adamhjk",
+          "name": "Adam Jacob",
+          "tier": "X2",
+          "role": "Co-founder of Chef; CEO of System Initiative",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Commercial interest in infra tooling and open source business models",
+          "status": "active",
+          "url": "https://x.com/adamhjk"
+        }
+      ],
+      "bluesky": [],
+      "substack_and_newsletters": [
+        {
+          "title": "GitHub Changelog (Platform Anchor)",
+          "author": "GitHub Engineering",
+          "tier": "Anchor_Release",
+          "platform": "rss",
+          "feed_url": "https://github.blog/changelog/feed/",
+          "web_url": "https://github.blog/changelog"
+        },
+        {
+          "title": "Linux Kernel Releases (Official Anchor)",
+          "author": "Greg Kroah-Hartman & Kernel.org",
+          "tier": "Anchor_Release",
+          "platform": "rss",
+          "feed_url": "https://www.kernel.org/feeds/kdist.xml",
+          "web_url": "https://www.kernel.org"
+        },
+        {
+          "title": "Greg Kroah-Hartman (Kernel Stable Maintainer)",
+          "author": "Greg Kroah-Hartman",
+          "tier": "X1",
+          "platform": "rss",
+          "feed_url": "https://social.kernel.org/@gregkh.rss",
+          "web_url": "https://social.kernel.org/@gregkh"
+        },
+        {
+          "title": "OpenSSF (Open Source Security Foundation)",
+          "author": "Linux Foundation / OpenSSF",
+          "tier": "Anchor_Blog",
+          "platform": "rss",
+          "feed_url": "https://openssf.org/feed/",
+          "web_url": "https://openssf.org"
+        },
+        {
+          "title": "Luis Villa (Open Source Legal & AI Licensing)",
+          "author": "Luis Villa",
+          "tier": "X2",
+          "platform": "rss",
+          "feed_url": "https://mastodon.social/@luis_in_brief.rss",
+          "web_url": "https://lu.is"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Cloud Platforms & Cloud Infrastructure",
+      "slug": "cloud_platforms_infrastructure",
+      "description": "Hyperscaler pricing changes, service deprecations, architectural best practices, and billing economics.",
+      "recommended_permanent_set": [
+        "r/aws",
+        "r/AZURE",
+        "r/googlecloud",
+        "@QuinnyPig",
+        "@MarcJBrooker",
+        "@colmmacc",
+        "@alexbdebrie",
+        "@jgrahamc",
+        "RSS: aws.amazon.com/about-aws/whats-new/recent/feed",
+        "RSS: blog.cloudflare.com/rss"
+      ],
+      "dynamic_discovery_rules": "Trigger during hyperscaler regional outages, billing API changes, and product deprecations. Verify outage claims against Kentik/NetBlocks.",
+      "reddit": [
+        {
+          "subreddit": "aws",
+          "tier": "R1",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "cloud_operators",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Fastest place to confirm if an AWS incident is widespread; identified AWS staff participate.",
+          "url": "https://reddit.com/r/aws"
+        },
+        {
+          "subreddit": "AZURE",
+          "tier": "R2",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "enterprise_cloud",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "filter_rule": "Azure incidents and Microsoft enterprise service migrations.",
+          "url": "https://reddit.com/r/AZURE"
+        },
+        {
+          "subreddit": "googlecloud",
+          "tier": "R2",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "gcp_operators",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "filter_rule": "GCP product deprecations, BigQuery/GKE operational news.",
+          "url": "https://reddit.com/r/googlecloud"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "QuinnyPig",
+          "name": "Corey Quinn",
+          "tier": "X1",
+          "role": "Chief Cloud Economist at Duckbill Group",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Audits cloud bills professionally; newsletter sponsors disclosed",
+          "status": "active",
+          "url": "https://x.com/QuinnyPig"
+        },
+        {
+          "handle": "MarcJBrooker",
+          "name": "Marc Brooker",
+          "tier": "X1",
+          "role": "VP and Distinguished Engineer at AWS",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "AWS employee; writes on employer's systems",
+          "status": "active",
+          "url": "https://x.com/MarcJBrooker"
+        },
+        {
+          "handle": "colmmacc",
+          "name": "Colm MacCárthaigh",
+          "tier": "X1",
+          "role": "VP and Distinguished Engineer at AWS",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "AWS alignment",
+          "status": "active",
+          "url": "https://x.com/colmmacc"
+        },
+        {
+          "handle": "alexbdebrie",
+          "name": "Alex DeBrie",
+          "tier": "X1",
+          "role": "DynamoDB Author & Data Consultant",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Consulting revenue tied to AWS database ecosystem",
+          "status": "active",
+          "url": "https://x.com/alexbdebrie"
+        },
+        {
+          "handle": "jgrahamc",
+          "name": "John Graham-Cumming",
+          "tier": "X1",
+          "role": "CTO at Cloudflare",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Cloudflare executive",
+          "status": "active",
+          "url": "https://x.com/jgrahamc"
+        },
+        {
+          "handle": "kelseyhightower",
+          "name": "Kelsey Hightower",
+          "tier": "X1",
+          "role": "Retired Distinguished Engineer (ex-Google Cloud)",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Post-retirement independent; minimal current conflict",
+          "status": "active",
+          "url": "https://x.com/kelseyhightower"
+        }
+      ],
+      "bluesky": [],
+      "substack_and_newsletters": [
+        {
+          "title": "AWS What's New (Official Release Feed)",
+          "author": "Amazon Web Services",
+          "tier": "Anchor_Release",
+          "platform": "rss",
+          "feed_url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+          "web_url": "https://aws.amazon.com/new/"
+        },
+        {
+          "title": "Cloudflare Engineering Blog",
+          "author": "Cloudflare Systems Engineers",
+          "tier": "Anchor_Blog",
+          "platform": "rss",
+          "feed_url": "https://blog.cloudflare.com/rss/",
+          "web_url": "https://blog.cloudflare.com"
+        },
+        {
+          "title": "Google Cloud Release Notes",
+          "author": "Google Cloud",
+          "tier": "Anchor_Release",
+          "platform": "rss",
+          "feed_url": "https://cloud.google.com/feeds/gcp-release-notes.xml",
+          "web_url": "https://cloud.google.com/release-notes"
+        },
+        {
+          "title": "Last Week in AWS",
+          "author": "Corey Quinn",
+          "tier": "Insider_Analysis",
+          "platform": "rss",
+          "feed_url": "https://www.lastweekinaws.com/feed/",
+          "web_url": "https://www.lastweekinaws.com"
+        },
+        {
+          "title": "The Register",
+          "author": "The Register Editorial Staff",
+          "tier": "Anchor_Release",
+          "platform": "rss",
+          "feed_url": "https://www.theregister.com/headlines.atom",
+          "web_url": "https://www.theregister.com"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "DevOps, Platform Engineering & SRE",
+      "slug": "devops_platform_sre",
+      "description": "Kubernetes cluster operations, CI/CD pipelines, observability, on-call practice, and postmortems.",
+      "recommended_permanent_set": [
+        "r/devops",
+        "r/kubernetes",
+        "r/sre",
+        "r/linuxadmin",
+        "@mipsytipsy",
+        "@thockin",
+        "@bcantrill",
+        "@jessfraz",
+        "Mastodon: @lizthegrey@mastodon.social",
+        "GitHub: kubernetes/releases.atom"
+      ],
+      "dynamic_discovery_rules": "Trigger on CNCF API deprecations, container runtime vulnerabilities, and major platform outages.",
+      "reddit": [
+        {
+          "subreddit": "kubernetes",
+          "tier": "R1",
+          "opinion_type": "expert_opinion",
+          "sub_type": "cluster_operators",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "CNCF ecosystem, cluster operations, maintainer responses.",
+          "url": "https://reddit.com/r/kubernetes"
+        },
+        {
+          "subreddit": "sre",
+          "tier": "R1",
+          "opinion_type": "expert_opinion",
+          "sub_type": "site_reliability",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "SLOs, incident management, postmortem framing, on-call culture.",
+          "url": "https://reddit.com/r/sre"
+        },
+        {
+          "subreddit": "linuxadmin",
+          "tier": "R1",
+          "opinion_type": "expert_opinion",
+          "sub_type": "systems_admin",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "filter_rule": "Production kernel behavior, storage arrays, hardware interfaces.",
+          "url": "https://reddit.com/r/linuxadmin"
+        },
+        {
+          "subreddit": "devops",
+          "tier": "R2",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "platform_engineers",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "CI/CD toolchain shifts, pricing changes, Terraform/OpenTofu migrations.",
+          "url": "https://reddit.com/r/devops"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "mipsytipsy",
+          "name": "Charity Majors",
+          "tier": "X1",
+          "role": "CTO and Co-founder of Honeycomb",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Commercial interest in Honeycomb observability tooling",
+          "status": "active",
+          "url": "https://x.com/mipsytipsy"
+        },
+        {
+          "handle": "thockin",
+          "name": "Tim Hockin",
+          "tier": "X1",
+          "role": "Kubernetes Co-founder & Maintainer; Google",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Google employment",
+          "status": "active",
+          "url": "https://x.com/thockin"
+        },
+        {
+          "handle": "bcantrill",
+          "name": "Bryan Cantrill",
+          "tier": "X1",
+          "role": "CTO and Co-founder of Oxide Computer; DTrace author",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Commercial interest in hardware alternatives to hyperscalers",
+          "status": "active",
+          "url": "https://x.com/bcantrill"
+        },
+        {
+          "handle": "jessfraz",
+          "name": "Jessie Frazelle",
+          "tier": "X1",
+          "role": "Co-founder of Oxide Computer; Container Security Pioneer",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Hardware company commercial alignment",
+          "status": "active",
+          "url": "https://x.com/jessfraz"
+        },
+        {
+          "handle": "brendandburns",
+          "name": "Brendan Burns",
+          "tier": "X1",
+          "role": "Kubernetes Co-founder; Corporate VP at Microsoft",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Azure alignment",
+          "status": "active",
+          "url": "https://x.com/brendandburns"
+        },
+        {
+          "handle": "mitchellh",
+          "name": "Mitchell Hashimoto",
+          "tier": "X1",
+          "role": "Co-founder of HashiCorp; Creator of Terraform, Vagrant, Ghostty",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Historical HashiCorp association; active open source maintainer",
+          "status": "active",
+          "url": "https://x.com/mitchellh"
+        }
+      ],
+      "bluesky": [],
+      "substack_and_newsletters": [
+        {
+          "title": "Kubernetes Releases (GitHub Atom)",
+          "author": "Kubernetes Release Team",
+          "tier": "Anchor_Release",
+          "platform": "rss",
+          "feed_url": "https://github.com/kubernetes/kubernetes/releases.atom",
+          "web_url": "https://github.com/kubernetes/kubernetes"
+        },
+        {
+          "title": "OpenTofu Releases (GitHub Atom)",
+          "author": "OpenTofu Maintainers",
+          "tier": "Anchor_Release",
+          "platform": "rss",
+          "feed_url": "https://github.com/opentofu/opentofu/releases.atom",
+          "web_url": "https://github.com/opentofu/opentofu"
+        },
+        {
+          "title": "CNCF Blog",
+          "author": "Cloud Native Computing Foundation",
+          "tier": "Anchor_Blog",
+          "platform": "rss",
+          "feed_url": "https://www.cncf.io/feed/",
+          "web_url": "https://www.cncf.io/blog"
+        },
+        {
+          "title": "Honeycomb Observability Blog",
+          "author": "Charity Majors & Liz Fong-Jones",
+          "tier": "Insider_Analysis",
+          "platform": "rss",
+          "feed_url": "https://www.honeycomb.io/blog/rss.xml",
+          "web_url": "https://www.honeycomb.io/blog"
+        },
+        {
+          "title": "Liz Fong-Jones (Mastodon RSS)",
+          "author": "Liz Fong-Jones",
+          "tier": "X1",
+          "platform": "rss",
+          "feed_url": "https://mastodon.social/@lizthegrey.rss",
+          "web_url": "https://mastodon.social/@lizthegrey"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Cybersecurity Incidents & Vulnerabilities",
+      "slug": "cybersecurity_vulnerabilities",
+      "description": "Vulnerability discovery, zero-days, active mass exploitation, ransomware operations, and supply-chain compromises.",
+      "recommended_permanent_set": [
+        "r/netsec",
+        "r/blueteamsec",
+        "r/sysadmin",
+        "@taviso",
+        "@maddiestone",
+        "@wdormann",
+        "@MalwareTechBlog",
+        "@cyb3rops",
+        "Mastodon: @GossiTheDog@cyberplace.social",
+        "Mastodon: @hacks4pancakes@infosec.exchange",
+        "Blog: krebsonsecurity.com/feed"
+      ],
+      "dynamic_discovery_rules": "Trigger on CISA KEV additions, zero-click exploits, and supply-chain malware. Downstream requires independent reproduction verification.",
+      "reddit": [
+        {
+          "subreddit": "netsec",
+          "tier": "R1",
+          "opinion_type": "expert_opinion",
+          "sub_type": "vulnerability_research",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Strictly technical research submissions, zero vendor blogspam allowed.",
+          "url": "https://reddit.com/r/netsec"
+        },
+        {
+          "subreddit": "blueteamsec",
+          "tier": "R1",
+          "opinion_type": "expert_opinion",
+          "sub_type": "defensive_intel",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "High-value detection engineering, threat intelligence, and malware analysis.",
+          "url": "https://reddit.com/r/blueteamsec"
+        },
+        {
+          "subreddit": "ReverseEngineering",
+          "tier": "R1",
+          "opinion_type": "expert_opinion",
+          "sub_type": "binary_analysis",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "filter_rule": "Original binary analysis and firmware vulnerability research.",
+          "url": "https://reddit.com/r/ReverseEngineering"
+        },
+        {
+          "subreddit": "sysadmin",
+          "tier": "R2",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "enterprise_response",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Firsthand confirmation of patch failures, agent outages, and active breaches.",
+          "url": "https://reddit.com/r/sysadmin"
+        },
+        {
+          "subreddit": "msp",
+          "tier": "R2",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "multi_tenant_operators",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "filter_rule": "First to detect supply-chain compromises across client fleets.",
+          "url": "https://reddit.com/r/msp"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "taviso",
+          "name": "Tavis Ormandy",
+          "tier": "X1",
+          "role": "Vulnerability Researcher at Google Project Zero",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Google Project Zero mandate",
+          "status": "active",
+          "url": "https://x.com/taviso"
+        },
+        {
+          "handle": "maddiestone",
+          "name": "Maddie Stone",
+          "tier": "X1",
+          "role": "Security Researcher; Zero-Day Tracking",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Employer attribution alignment",
+          "status": "active",
+          "url": "https://x.com/maddiestone"
+        },
+        {
+          "handle": "wdormann",
+          "name": "Will Dormann",
+          "tier": "X1",
+          "role": "Vulnerability Analyst; formerly CERT/CC",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Publicly critical of vendor CVE severity inflation",
+          "status": "active",
+          "url": "https://x.com/wdormann"
+        },
+        {
+          "handle": "MalwareTechBlog",
+          "name": "Marcus Hutchins",
+          "tier": "X1",
+          "role": "Malware Reverse Engineer & Threat Researcher",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Independent researcher",
+          "status": "active",
+          "url": "https://x.com/MalwareTechBlog"
+        },
+        {
+          "handle": "cyb3rops",
+          "name": "Florian Roth",
+          "tier": "X1",
+          "role": "Detection Engineer; Co-creator of Sigma Rule Format",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Detection tooling vendor interest",
+          "status": "active",
+          "url": "https://x.com/cyb3rops"
+        },
+        {
+          "handle": "patrickwardle",
+          "name": "Patrick Wardle",
+          "tier": "X1",
+          "role": "macOS Security Researcher; Objective-See Foundation",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Non-profit foundation fundraising",
+          "status": "active",
+          "url": "https://x.com/patrickwardle"
+        }
+      ],
+      "bluesky": [],
+      "substack_and_newsletters": [
+        {
+          "title": "Kevin Beaumont - DoublePulsar (Mastodon RSS)",
+          "author": "Kevin Beaumont",
+          "tier": "X1",
+          "platform": "rss",
+          "feed_url": "https://cyberplace.social/@GossiTheDog.rss",
+          "web_url": "https://cyberplace.social/@GossiTheDog"
+        },
+        {
+          "title": "Lesley Carhart - ICS/OT Forensics (Mastodon RSS)",
+          "author": "Lesley Carhart",
+          "tier": "X1",
+          "platform": "rss",
+          "feed_url": "https://infosec.exchange/@hacks4pancakes.rss",
+          "web_url": "https://infosec.exchange/@hacks4pancakes"
+        },
+        {
+          "title": "Krebs on Security",
+          "author": "Brian Krebs",
+          "tier": "Anchor_Blog",
+          "platform": "rss",
+          "feed_url": "https://krebsonsecurity.com/feed/",
+          "web_url": "https://krebsonsecurity.com"
+        },
+        {
+          "title": "Google Project Zero Blog",
+          "author": "Project Zero Researchers",
+          "tier": "Anchor_Blog",
+          "platform": "rss",
+          "feed_url": "https://googleprojectzero.blogspot.com/feeds/posts/default",
+          "web_url": "https://googleprojectzero.blogspot.com"
+        },
+        {
+          "title": "The DFIR Report",
+          "author": "DFIR Collective",
+          "tier": "Anchor_Blog",
+          "platform": "rss",
+          "feed_url": "https://thedfirreport.com/feed/",
+          "web_url": "https://thedfirreport.com"
+        },
+        {
+          "title": "CISA Cybersecurity Advisories",
+          "author": "Cybersecurity & Infrastructure Security Agency",
+          "tier": "Anchor_Release",
+          "platform": "rss",
+          "feed_url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
+          "web_url": "https://www.cisa.gov"
+        },
+        {
+          "title": "BleepingComputer",
+          "author": "BleepingComputer Staff",
+          "tier": "Anchor_Release",
+          "platform": "rss",
+          "feed_url": "https://www.bleepingcomputer.com/feed/",
+          "web_url": "https://www.bleepingcomputer.com"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Networking, Distributed Systems & Databases",
+      "slug": "networking_databases_infrastructure",
+      "description": "BGP routing anomalies, internet outages, database internals, consistency guarantees, query planners, and storage engines.",
+      "recommended_permanent_set": [
+        "r/networking",
+        "r/PostgreSQL",
+        "@DougMadory",
+        "@andy_pavlo",
+        "@LukasFittl",
+        "@antirez",
+        "@brendangregg",
+        "Mastodon: @aphyr@masto.nyc",
+        "RSS: postgresql.org/news.rss"
+      ],
+      "dynamic_discovery_rules": "Trigger on BGP routing leaks, cable cuts, Redis/Valkey benchmark disputes, and database relicensing forks.",
+      "reddit": [
+        {
+          "subreddit": "networking",
+          "tier": "R1",
+          "opinion_type": "expert_opinion",
+          "sub_type": "network_engineers",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Routing, switching, BGP, ISP transit incidents. Strictly moderated against cert study.",
+          "url": "https://reddit.com/r/networking"
+        },
+        {
+          "subreddit": "PostgreSQL",
+          "tier": "R1",
+          "opinion_type": "expert_opinion",
+          "sub_type": "database_operators",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Query planning, replication, extensions, release milestones.",
+          "url": "https://reddit.com/r/PostgreSQL"
+        },
+        {
+          "subreddit": "dataengineering",
+          "tier": "R2",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "data_infra",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "filter_rule": "Streaming, lakehouses, orchestration, vendor cost disputes.",
+          "url": "https://reddit.com/r/dataengineering"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "DougMadory",
+          "name": "Doug Madory",
+          "tier": "X1",
+          "role": "Director of Internet Analysis at Kentik",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Employer alignment (demonstrates Kentik data)",
+          "status": "active",
+          "url": "https://x.com/DougMadory"
+        },
+        {
+          "handle": "andy_pavlo",
+          "name": "Andy Pavlo",
+          "tier": "X1",
+          "role": "Professor of Databases, Carnegie Mellon University",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Advisory relationships with database startups",
+          "status": "active",
+          "url": "https://x.com/andy_pavlo"
+        },
+        {
+          "handle": "LukasFittl",
+          "name": "Lukas Fittl",
+          "tier": "X1",
+          "role": "Founder of pganalyze; Postgres Performance Specialist",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Commercial interest in Postgres observability",
+          "status": "active",
+          "url": "https://x.com/LukasFittl"
+        },
+        {
+          "handle": "antirez",
+          "name": "Salvatore Sanfilippo",
+          "tier": "X1",
+          "role": "Creator of Redis",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Principal in Redis technical direction and licensing debate",
+          "status": "active",
+          "url": "https://x.com/antirez"
+        },
+        {
+          "handle": "brendangregg",
+          "name": "Brendan Gregg",
+          "tier": "X1",
+          "role": "Systems Performance Authority; eBPF Pioneer",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Vendor-neutral methodology",
+          "status": "active",
+          "url": "https://x.com/brendangregg"
+        }
+      ],
+      "bluesky": [
+        {
+          "handle": "martinkl.bsky.social",
+          "name": "Martin Kleppmann",
+          "tier": "X1",
+          "role": "Author of Designing Data-Intensive Applications; CRDT Researcher",
+          "url": "https://bsky.app/profile/martinkl.bsky.social",
+          "endpoint_xrpc": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=martinkl.bsky.social",
+          "endpoint_rss": "https://bsky.app/profile/martinkl.bsky.social/rss"
+        }
+      ],
+      "substack_and_newsletters": [
+        {
+          "title": "PostgreSQL Official Announcements",
+          "author": "PostgreSQL Global Development Group",
+          "tier": "Anchor_Release",
+          "platform": "rss",
+          "feed_url": "https://www.postgresql.org/news.rss",
+          "web_url": "https://www.postgresql.org"
+        },
+        {
+          "title": "Valkey Releases (GitHub Atom - Redis Fork)",
+          "author": "Valkey Project (Linux Foundation)",
+          "tier": "Anchor_Release",
+          "platform": "rss",
+          "feed_url": "https://github.com/valkey-io/valkey/releases.atom",
+          "web_url": "https://github.com/valkey-io/valkey"
+        },
+        {
+          "title": "Kyle Kingsbury - Jepsen Analyses",
+          "author": "Kyle Kingsbury (aphyr)",
+          "tier": "Anchor_Blog",
+          "platform": "rss",
+          "feed_url": "https://jepsen.io/analyses/feed.xml",
+          "web_url": "https://jepsen.io"
+        },
+        {
+          "title": "Dan Luu Systems Essays",
+          "author": "Dan Luu",
+          "tier": "Insider_Analysis",
+          "platform": "rss",
+          "feed_url": "https://danluu.com/atom.xml",
+          "web_url": "https://danluu.com"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Enterprise Software, Cloud Migration & Vendor Changes",
+      "slug": "enterprise_software_migration",
+      "description": "Broadcom VMware renewal shocks, hypervisor migrations, ERP/CRM platform shifts, and software antitrust.",
+      "recommended_permanent_set": [
+        "r/vmware",
+        "r/sysadmin",
+        "r/msp",
+        "@DuncanYB",
+        "@lamw",
+        "@swardley",
+        "@chucksmoney",
+        "RSS: stratechery.com/feed"
+      ],
+      "dynamic_discovery_rules": "Trigger when Broadcom, Citrix, Microsoft 365, or Salesforce execute subscription contract restructurings.",
+      "reddit": [
+        {
+          "subreddit": "vmware",
+          "tier": "R2",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "vmware_admins",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Definitive firsthand source on Broadcom contract renewal costs and Proxmox/Hyper-V migration decisions.",
+          "url": "https://reddit.com/r/vmware"
+        },
+        {
+          "subreddit": "sysadmin",
+          "tier": "R2",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "enterprise_it",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Vendor licensing pushback, Patch Tuesday megathreads, contract audit realities.",
+          "url": "https://reddit.com/r/sysadmin"
+        },
+        {
+          "subreddit": "salesforce",
+          "tier": "R2",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "saas_admins",
+          "set_type": "dynamic",
+          "confidence": "medium",
+          "filter_rule": "Salesforce pricing changes, Agentforce adoption reality.",
+          "url": "https://reddit.com/r/salesforce"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "DuncanYB",
+          "name": "Duncan Epping",
+          "tier": "X1",
+          "role": "Principal Architect at Broadcom (VMware)",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Broadcom employment (authoritative on architecture, not pricing)",
+          "status": "active",
+          "url": "https://x.com/DuncanYB"
+        },
+        {
+          "handle": "lamw",
+          "name": "William Lam",
+          "tier": "X1",
+          "role": "Staff Engineer at Broadcom (VMware)",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Broadcom employment",
+          "status": "active",
+          "url": "https://x.com/lamw"
+        },
+        {
+          "handle": "swardley",
+          "name": "Simon Wardley",
+          "tier": "X2",
+          "role": "Strategy Researcher; Creator of Wardley Mapping",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "conflict": "Strong theoretical mapping commitments",
+          "status": "active",
+          "url": "https://x.com/swardley"
+        },
+        {
+          "handle": "bert_hu_bert",
+          "name": "Bert Hubert",
+          "tier": "X1",
+          "role": "Creator of PowerDNS; European Digital Sovereignty Commentator",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Explicit advocacy for European digital autonomy",
+          "status": "active",
+          "url": "https://x.com/bert_hu_bert"
+        }
+      ],
+      "bluesky": [],
+      "substack_and_newsletters": [
+        {
+          "title": "Stratechery",
+          "author": "Ben Thompson",
+          "tier": "Insider_Analysis",
+          "platform": "rss",
+          "feed_url": "https://stratechery.com/feed/",
+          "web_url": "https://stratechery.com"
+        },
+        {
+          "title": "Bert Hubert's Writing (Digital Sovereignty)",
+          "author": "Bert Hubert",
+          "tier": "Insider_Analysis",
+          "platform": "rss",
+          "feed_url": "https://berthub.eu/articles/index.xml",
+          "web_url": "https://berthub.eu"
+        },
+        {
+          "title": "The Register",
+          "author": "The Register Editorial Staff",
+          "tier": "Anchor_Release",
+          "platform": "rss",
+          "feed_url": "https://www.theregister.com/headlines.atom",
+          "web_url": "https://www.theregister.com"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Technology Hiring, Layoffs & Engineering Labour",
+      "slug": "engineering_labour_hiring",
+      "description": "Compensation trends, remote vs RTO policies, hiring freezes, layoff lead detection, and tech labour economics.",
+      "recommended_permanent_set": [
+        "r/ExperiencedDevs",
+        "r/developersIndia",
+        "@GergelyOrosz",
+        "@I_Am_NickBloom",
+        "@IndeedHiringLab",
+        "@DanielBZhao",
+        "RSS: newsletter.pragmaticengineer.com/feed",
+        "RSS: lethain.com/feeds"
+      ],
+      "dynamic_discovery_rules": "Corroborate r/layoffs and r/cscareerquestions rumors with Gergely Orosz and aggregate labor economists before card synthesis.",
+      "reddit": [
+        {
+          "subreddit": "ExperiencedDevs",
+          "tier": "R1",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "senior_labour",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Engineering management and staff-level hiring conditions. Aggressively deletes entry-level panic.",
+          "url": "https://reddit.com/r/ExperiencedDevs"
+        },
+        {
+          "subreddit": "developersIndia",
+          "tier": "R3",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "regional_offshore_labour",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "filter_rule": "Indian tech market, GCC centers, offshore engineering shifts. High firsthand authenticity.",
+          "url": "https://reddit.com/r/developersIndia"
+        },
+        {
+          "subreddit": "layoffs",
+          "tier": "R3",
+          "opinion_type": "public_reaction",
+          "sub_type": "early_incident_detection",
+          "set_type": "dynamic",
+          "confidence": "medium",
+          "filter_rule": "Firsthand detection before corporate announcements; requires aggregate corroboration.",
+          "url": "https://reddit.com/r/layoffs"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "GergelyOrosz",
+          "name": "Gergely Orosz",
+          "tier": "X1",
+          "role": "Author of The Pragmatic Engineer; ex-Uber EM",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Subscriber/sponsorship business model",
+          "status": "active",
+          "url": "https://x.com/GergelyOrosz"
+        },
+        {
+          "handle": "I_Am_NickBloom",
+          "name": "Nick Bloom",
+          "tier": "X1",
+          "role": "Professor of Economics, Stanford University",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Research agenda commitments on remote work",
+          "status": "active",
+          "url": "https://x.com/I_Am_NickBloom"
+        },
+        {
+          "handle": "IndeedHiringLab",
+          "name": "Indeed Hiring Lab",
+          "tier": "X2",
+          "role": "Labor Market Research Team at Indeed",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Derived from Indeed's job posting dataset",
+          "status": "active",
+          "url": "https://x.com/IndeedHiringLab"
+        },
+        {
+          "handle": "DanielBZhao",
+          "name": "Daniel Zhao",
+          "tier": "X2",
+          "role": "Lead Labor Economist",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "conflict": "Workplace platform alignment",
+          "status": "active",
+          "url": "https://x.com/DanielBZhao"
+        },
+        {
+          "handle": "ryanlpeterman",
+          "name": "Ryan Peterman",
+          "tier": "X2",
+          "role": "Staff Software Engineer; Tech Career Mechanics Writer",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "conflict": "Single employer perspective",
+          "status": "active",
+          "url": "https://x.com/ryanlpeterman"
+        }
+      ],
+      "bluesky": [
+        {
+          "handle": "skamille.bsky.social",
+          "name": "Camille Fournier",
+          "tier": "X1",
+          "role": "Engineering Executive; Author of The Manager's Path",
+          "url": "https://bsky.app/profile/skamille.bsky.social",
+          "endpoint_xrpc": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=skamille.bsky.social",
+          "endpoint_rss": "https://bsky.app/profile/skamille.bsky.social/rss"
+        },
+        {
+          "handle": "grimalkina.bsky.social",
+          "name": "Cat Hicks",
+          "tier": "X1",
+          "role": "Behavioral Scientist Studying Software Engineering Teams & DevEx",
+          "url": "https://bsky.app/profile/grimalkina.bsky.social",
+          "endpoint_xrpc": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=grimalkina.bsky.social",
+          "endpoint_rss": "https://bsky.app/profile/grimalkina.bsky.social/rss"
+        }
+      ],
+      "substack_and_newsletters": [
+        {
+          "title": "The Pragmatic Engineer (Hiring & Layoffs Benchmark)",
+          "author": "Gergely Orosz",
+          "tier": "Insider_Analysis",
+          "platform": "rss",
+          "feed_url": "https://newsletter.pragmaticengineer.com/feed",
+          "web_url": "https://newsletter.pragmaticengineer.com"
+        },
+        {
+          "title": "Will Larson - Lethain (Engineering Org Design)",
+          "author": "Will Larson",
+          "tier": "Insider_Analysis",
+          "platform": "rss",
+          "feed_url": "https://lethain.com/feeds/",
+          "web_url": "https://lethain.com"
+        },
+        {
+          "title": "WFH Research (Stanford Remote Work Series)",
+          "author": "Nick Bloom & Team",
+          "tier": "Anchor_Blog",
+          "platform": "rss",
+          "feed_url": "https://wfhresearch.com/feed/",
+          "web_url": "https://wfhresearch.com"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Developer Ecosystem & AI Software Engineering",
+      "slug": "ai_software_engineering",
+      "description": "Agentic coding systems, LLM evaluation, developer productivity measurement, and generational shifts in software engineering.",
+      "recommended_permanent_set": [
+        "r/LocalLLaMA",
+        "r/ExperiencedDevs",
+        "r/programming",
+        "@simonw",
+        "@mitsuhiko",
+        "@karpathy",
+        "@KentBeck",
+        "@HamelHusain",
+        "Mastodon: @martinfowler@thoughtworks.social",
+        "RSS: simonwillison.net/atom/entries"
+      ],
+      "dynamic_discovery_rules": "Trigger on frontier coding model drops (Claude 3.7/Sonnet, OpenAI o-series, Cursor/Copilot shifts). Test claims against empirical developer benchmarks.",
+      "reddit": [
+        {
+          "subreddit": "LocalLLaMA",
+          "tier": "R2",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "open_weight_inference",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Hardware economics, quantization artifacts, open-weight deployment reality.",
+          "url": "https://reddit.com/r/LocalLLaMA"
+        },
+        {
+          "subreddit": "ExperiencedDevs",
+          "tier": "R1",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "senior_evaluation",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Sober reality check on AI coding assistant adoption in production codebases.",
+          "url": "https://reddit.com/r/ExperiencedDevs"
+        },
+        {
+          "subreddit": "programming",
+          "tier": "R2",
+          "opinion_type": "public_reaction",
+          "sub_type": "news_aggregator",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Broad community reaction to fundamental industry restructuring.",
+          "url": "https://reddit.com/r/programming"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "simonw",
+          "name": "Simon Willison",
+          "tier": "X1",
+          "role": "Co-creator of Django; Creator of Datasette; Independent AI Researcher",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Discloses free model access from vendors",
+          "status": "active",
+          "url": "https://x.com/simonw"
+        },
+        {
+          "handle": "mitsuhiko",
+          "name": "Armin Ronacher",
+          "tier": "X1",
+          "role": "Creator of Flask; Open Source Maintainer & Agentic Coding Practitioner",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Employer alignment",
+          "status": "active",
+          "url": "https://x.com/mitsuhiko"
+        },
+        {
+          "handle": "karpathy",
+          "name": "Andrej Karpathy",
+          "tier": "X1",
+          "role": "Founder of Eureka Labs; ex-Tesla AI Director; OpenAI Co-founder",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "High reach amplifies offhand remarks into industry gospel",
+          "status": "active",
+          "url": "https://x.com/karpathy"
+        },
+        {
+          "handle": "KentBeck",
+          "name": "Kent Beck",
+          "tier": "X1",
+          "role": "Creator of Extreme Programming & TDD",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Book and newsletter commercial interest",
+          "status": "active",
+          "url": "https://x.com/KentBeck"
+        },
+        {
+          "handle": "HamelHusain",
+          "name": "Hamel Husain",
+          "tier": "X1",
+          "role": "ML Engineer; LLM Application Evaluation Authority",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Evaluation consulting revenue",
+          "status": "active",
+          "url": "https://x.com/HamelHusain"
+        },
+        {
+          "handle": "swyx",
+          "name": "Shawn Wang",
+          "tier": "X2",
+          "role": "Host of Latent Space; AI Engineering Analyst",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "conflict": "Event sponsorships and AI investments",
+          "status": "active",
+          "url": "https://x.com/swyx"
+        }
+      ],
+      "bluesky": [],
+      "substack_and_newsletters": [
+        {
+          "title": "Simon Willison's Weblog (Daily AI Experiments)",
+          "author": "Simon Willison",
+          "tier": "Insider_Analysis",
+          "platform": "rss",
+          "feed_url": "https://simonwillison.net/atom/entries/",
+          "web_url": "https://simonwillison.net"
+        },
+        {
+          "title": "Martin Fowler Architecture Articles",
+          "author": "Martin Fowler",
+          "tier": "Anchor_Blog",
+          "platform": "rss",
+          "feed_url": "https://martinfowler.com/feed.atom",
+          "web_url": "https://martinfowler.com"
+        },
+        {
+          "title": "Martin Fowler (Mastodon RSS)",
+          "author": "Martin Fowler",
+          "tier": "X1",
+          "platform": "rss",
+          "feed_url": "https://thoughtworks.social/@martinfowler.rss",
+          "web_url": "https://thoughtworks.social/@martinfowler"
+        },
+        {
+          "title": "Latent Space (AI Engineering Podcast & Essays)",
+          "author": "Shawn Wang (swyx) & Alessio Fanelli",
+          "tier": "Insider_Analysis",
+          "platform": "rss",
+          "feed_url": "https://www.latent.space/feed",
+          "web_url": "https://www.latent.space"
+        },
+        {
+          "title": "Thoughtworks Technology Radar",
+          "author": "Thoughtworks Tech Advisory Board",
+          "tier": "Anchor_Blog",
+          "platform": "rss",
+          "feed_url": "https://www.thoughtworks.com/rss/radar.xml",
+          "web_url": "https://www.thoughtworks.com/radar"
+        }
+      ]
+    }
+  ]
+}

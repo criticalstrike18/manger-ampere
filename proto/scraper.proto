@@ -1,0 +1,116 @@
+syntax = "proto3";
+
+package scraper;
+
+option go_package = "manger-ampere/proto/scraperpb";
+
+// Service implemented by manger-ampere and connected to by scraper-micro
+service ScraperService {
+  // Bi-directional streaming:
+  // Scraper initiates the stream sending initial handshake TaskResult (ready state).
+  // Ampere streams TaskAssignments down as available.
+  // Scraper streams back TaskResults (including partial yields and failures) asynchronously.
+  rpc StreamPipeline(stream TaskResult) returns (stream TaskAssignment);
+
+  // Unary fallback RPCs
+  rpc ClaimTask(ClaimRequest) returns (TaskAssignment);
+  rpc CompleteTask(TaskResult) returns (AckResponse);
+  rpc ReportFailure(FailureReport) returns (AckResponse);
+}
+
+message ClaimRequest {
+  string node_id = 1;
+  string node_type = 2;
+  repeated string capabilities = 3;
+}
+
+message TaskAssignment {
+  string task_id = 1;
+  string source_code = 2;          // "reddit", "hacker_news", "twitter_x", "rss", "html", etc.
+  string vertical = 3;             // "tech", "ai", "sports", "movies_series"
+  string target = 4;               // URL, user handle, subreddit, or domain
+  int32 max_items = 5;             // Max items to return
+  string last_seen_id = 6;         // Watermark: newest known item ID
+  int64 since_timestamp = 7;       // Watermark: Unix timestamp of last scrape
+  string etag = 8;                 // HTTP caching ETag
+  string last_modified = 9;        // HTTP caching Last-Modified
+  int32 rate_delay_ms = 10;        // Delay between requests
+  int32 lease_seconds = 11;        // Lease deadline
+  map<string, string> extra_params = 12; // Extra hints/headers
+}
+
+message Comment {
+  string id = 1;
+  string author = 2;
+  string body = 3;
+  int64 score = 4;
+  int64 published_at_unix = 5;
+  repeated Comment replies = 6;
+}
+
+message Article {
+  string id = 1;
+  string title = 2;
+  string url = 3;
+  string author = 4;
+  int64 published_at_unix = 5;
+  string summary = 6;
+  string content = 7;
+  int64 score = 8;                 // Upvotes / Likes
+  int64 comments_count = 9;
+  int64 retweets_count = 10;
+  repeated string tags = 11;
+  map<string, string> metadata = 12;
+  repeated Comment comments = 13;
+  int64 extracted_at_unix = 14;
+}
+
+enum FailureCategory {
+  UNKNOWN = 0;
+  HTTP_RATE_LIMITED_429 = 1;
+  HTTP_FORBIDDEN_403 = 2;
+  WAF_CLOUDFLARE_BLOCKED = 3;
+  CAPTCHA_ENCOUNTERED = 4;
+  NETWORK_TIMEOUT = 5;
+  NETWORK_DNS_FAILURE = 6;
+  NETWORK_CONN_REFUSED = 7;
+  PARSE_EMPTY_RESPONSE = 8;
+  PARSE_SCHEMA_CHANGED = 9;
+  NO_NEW_ITEMS_WATERMARK = 10;
+  HTTP_NOT_MODIFIED_304 = 11;
+}
+
+message TaskResult {
+  string task_id = 1;
+  string node_id = 2;
+  string source_code = 3;
+  string target = 4;
+  int32 status_code = 5;
+  double latency_ms = 6;
+  repeated Article items = 7;
+  repeated string uncompleted_urls = 8;
+  bool hit_block = 9;
+  FailureCategory block_reason = 10;
+  string block_details = 11;
+  int32 suggested_cooldown_seconds = 12;
+  int64 extracted_at_unix = 13;
+  string etag = 14;
+  string last_modified = 15;
+}
+
+message FailureReport {
+  string task_id = 1;
+  string node_id = 2;
+  string source_code = 3;
+  string target = 4;
+  int32 status_code = 5;
+  double latency_ms = 6;
+  FailureCategory category = 7;
+  string error_details = 8;
+  int64 failed_at_unix = 9;
+}
+
+message AckResponse {
+  bool success = 1;
+  string message = 2;
+}

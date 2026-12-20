@@ -1,0 +1,1202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evinous Content Intelligence Source Registry (Startup & Venture Capital Vertical)",
+  "vertical": "content_startup",
+  "version": "1.0.0",
+  "last_updated": "2026-09-25",
+  "core_law": {
+    "name": "The Zero-Opinion Drop Rule",
+    "description": "If a funding round, valuation shift, or shutdown fails to generate either credible Expert Analysis or authentic Practitioner/Founder Reaction within 12–24 hours, it is discarded as unverified PR noise.",
+    "filter_logic": {
+      "no_expert_and_no_public": "DISCARD (Dead noise, unverified marketing PR, spin)",
+      "expert_opinion_alone": "QUALIFIES AS DEEP INTELLIGENCE (Cap-table audits, macro valuation comparables, term sheet diligence)",
+      "public_opinion_alone": "QUALIFIES AS GROUND TRUTH (Founder sentiment, employee distress signals, customer pricing pushback)",
+      "both_expert_and_public": "S-TIER HEADLINE SIGNAL (Creates anchor intelligence card with Tri-Partite perspective)"
+    }
+  },
+  "tier_key": {
+    "reddit": {
+      "R1": "Specialist, employee-heavy. Working senior engineers and engineering managers dominate comments.",
+      "R2": "Engaged founder/operator community. High volume, requires flair/noise filtering. Best signal in comment threads.",
+      "R3": "Broad practitioner sentiment. Unverified self-reported metrics, prone to promo dilution.",
+      "R4": "Discovery only or lead generation. Never cited as verified attribution."
+    },
+    "x_twitter": {
+      "X1": "Domain professional, active GP, or scaled founder. Directly drives capital allocation or company governance.",
+      "X2": "Specialist analyst, operating leader, or researcher. Publishes structured quantitative benchmarks with methodology.",
+      "X3": "Firsthand operator or indie founder. High authentic judgment from surviving venture scale or bootstrapping.",
+      "X4": "Reporter, journalist, or scoop tracker. Discovery and confirmation layer for deal flow."
+    },
+    "rss_feeds": {
+      "Direct_RSS_Analysis": "Direct unauthenticated RSS/Atom feed from independent domain or Substack. Zero rate limits, full-text fidelity.",
+      "Anchor_Reports": "Company dissolution reports, platform research whitepapers, and official database exports."
+    },
+    "web_scrapers": {
+      "Official_Reports": "Headless web scraper targeting official research blogs, postmortems, or layoff databases."
+    }
+  },
+  "archetypes": [
+    {
+      "id": 1,
+      "name": "Startup Funding",
+      "slug": "startup_funding",
+      "description": "Pre-seed to growth funding, valuation multiples, term sheet standards, dilution, and investor conduct.",
+      "recommended_permanent_set": [
+        "r/startups",
+        "@danprimack",
+        "@PeterJ_Walker",
+        "tomtunguz.com/index.xml"
+      ],
+      "reddit": [
+        {
+          "subreddit": "startups",
+          "tier": "R2",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "early_founders",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Filter for comment threads on SAFE notes, seed raises, and investor conduct. Ban promo threads.",
+          "url": "https://reddit.com/r/startups"
+        },
+        {
+          "subreddit": "venturecapital",
+          "tier": "R3",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "aspiring_vcs",
+          "set_type": "conditional",
+          "confidence": "medium",
+          "filter_rule": "Term-sheet sanity checks, LP discussions. Validate with 2-week rolling sample.",
+          "url": "https://reddit.com/r/venturecapital"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "danprimack",
+          "name": "Dan Primack",
+          "tier": "X4",
+          "role": "Axios Business Editor, Author of Pro Rata newsletter",
+          "opinion_type": "expert_reporting",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Axios employer ties; confidential sourcing",
+          "status": "active",
+          "url": "https://x.com/danprimack"
+        },
+        {
+          "handle": "PeterJ_Walker",
+          "name": "Peter Walker",
+          "tier": "X2",
+          "role": "Head of Insights at OpenRouter (ex-Carta); Data Storyteller",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "OpenRouter platform telemetry; ex-Carta equity dataset",
+          "status": "active",
+          "url": "https://x.com/PeterJ_Walker",
+          "monitoring_focus": "Carta cap table dilution benchmarks combined with OpenRouter AI startup token burn monitoring and inference spend velocity."
+        },
+        {
+          "handle": "ttunguz",
+          "name": "Tomasz Tunguz",
+          "tier": "X2",
+          "role": "Founder Theory Ventures; former Redpoint GP",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Theory Ventures AI/data infrastructure portfolio",
+          "status": "active",
+          "url": "https://x.com/ttunguz"
+        },
+        {
+          "handle": "chrija",
+          "name": "Christoph Janz",
+          "tier": "X2",
+          "role": "Co-founder Point Nine Capital; Creator SaaS Funding Napkin",
+          "opinion_type": "expert_analysis",
+          "set_type": "conditional",
+          "confidence": "medium",
+          "conflict": "Point Nine European SaaS portfolio",
+          "status": "active",
+          "url": "https://x.com/chrija"
+        }
+      ],
+      "rss_feeds": [
+        {
+          "name": "Tomasz Tunguz Blog",
+          "feed_url": "https://tomtunguz.com/index.xml",
+          "site_url": "https://tomtunguz.com",
+          "tier": "Direct_RSS_Analysis",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Near-daily quantitative venture benchmarks on SaaS and AI funding graduation rates."
+        }
+      ],
+      "substack_and_newsletters": [
+        {
+          "name": "Tomasz Tunguz Blog",
+          "feed_url": "https://tomtunguz.com/index.xml",
+          "site_url": "https://tomtunguz.com",
+          "tier": "Direct_RSS_Analysis",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Near-daily quantitative venture benchmarks on SaaS and AI funding graduation rates.",
+          "title": "Tomasz Tunguz Blog"
+        },
+        {
+          "title": "TechCrunch Startups",
+          "author": "TechCrunch Staff",
+          "tier": "Anchor_Release",
+          "platform": "rss",
+          "feed_url": "https://techcrunch.com/category/startups/feed/",
+          "web_url": "https://techcrunch.com/category/startups/"
+        }
+      ],
+      "bluesky": []
+    },
+    {
+      "id": 2,
+      "name": "VC / Capital Flow",
+      "slug": "vc_capital_flow",
+      "description": "Venture fund formation, institutional LP commitments, capital concentration, and mega-rounds.",
+      "recommended_permanent_set": [
+        "@eladgil",
+        "@saranormous",
+        "ventureunlocked.substack.com/feed"
+      ],
+      "reddit": [
+        {
+          "subreddit": "venturecapital",
+          "tier": "R3",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "fund_associates",
+          "set_type": "conditional",
+          "confidence": "medium",
+          "filter_rule": "Occasional insider threads on fund management fees and LP dynamics.",
+          "url": "https://reddit.com/r/venturecapital"
+        },
+        {
+          "subreddit": "startups",
+          "tier": "R2",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "early_founders",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Founder experiences with down-round pressure and extension terms.",
+          "url": "https://reddit.com/r/startups"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "eladgil",
+          "name": "Elad Gil",
+          "tier": "X1",
+          "role": "Repeat founder, growth investor, author High Growth Handbook",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Extensive AI portfolio; No Priors co-host (leading indicator, requires reporting check)",
+          "status": "active",
+          "url": "https://x.com/eladgil"
+        },
+        {
+          "handle": "saranormous",
+          "name": "Sarah Guo",
+          "tier": "X1",
+          "role": "Founder Conviction; ex-Greylock GP",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Conviction AI investments; No Priors podcast sponsor ties",
+          "status": "active",
+          "url": "https://x.com/saranormous"
+        },
+        {
+          "handle": "Samirkaji",
+          "name": "Samir Kaji",
+          "tier": "X2",
+          "role": "CEO Allocate ($4B+ AUM); host Venture Unlocked",
+          "opinion_type": "expert_analysis",
+          "set_type": "conditional",
+          "confidence": "high",
+          "conflict": "Allocate private-markets platform incentives",
+          "status": "active",
+          "url": "https://x.com/Samirkaji"
+        },
+        {
+          "handle": "IlyaStrebulaev",
+          "name": "Ilya Strebulaev",
+          "tier": "X2",
+          "role": "Professor of Finance @ Stanford GSB; Director Venture Capital Initiative",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Corporate advisory roles; Patreon subscriptions",
+          "status": "active",
+          "url": "https://x.com/IlyaStrebulaev"
+        }
+      ],
+      "rss_feeds": [
+        {
+          "name": "Venture Unlocked (Samir Kaji)",
+          "feed_url": "https://ventureunlocked.substack.com/feed",
+          "site_url": "https://ventureunlocked.substack.com",
+          "tier": "Direct_RSS_Analysis",
+          "opinion_type": "expert_analysis",
+          "set_type": "conditional",
+          "confidence": "high",
+          "filter_rule": "LP capital allocation trends, emerging manager fundraising, and secondary market liquidity."
+        }
+      ],
+      "substack_and_newsletters": [
+        {
+          "name": "Venture Unlocked (Samir Kaji)",
+          "feed_url": "https://ventureunlocked.substack.com/feed",
+          "site_url": "https://ventureunlocked.substack.com",
+          "tier": "Direct_RSS_Analysis",
+          "opinion_type": "expert_analysis",
+          "set_type": "conditional",
+          "confidence": "high",
+          "filter_rule": "LP capital allocation trends, emerging manager fundraising, and secondary market liquidity.",
+          "title": "Venture Unlocked (Samir Kaji)"
+        }
+      ],
+      "bluesky": []
+    },
+    {
+      "id": 3,
+      "name": "Growth / Product-Market Fit",
+      "slug": "growth_pmf",
+      "description": "Product-led growth loops, early traction thresholds, retention, pricing tests, and user friction.",
+      "recommended_permanent_set": [
+        "r/SaaS",
+        "@ElenaVerna",
+        "kylepoyar.substack.com/feed"
+      ],
+      "reddit": [
+        {
+          "subreddit": "SaaS",
+          "tier": "R3",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "indie_founders",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "filter_rule": "Self-reported small-SaaS numbers; trend signal only. Filter out promo bait.",
+          "url": "https://reddit.com/r/SaaS"
+        },
+        {
+          "subreddit": "cursor",
+          "tier": "R2",
+          "opinion_type": "public_reaction",
+          "sub_type": "paying_customers",
+          "set_type": "conditional",
+          "confidence": "high",
+          "filter_rule": "Earliest public smoke signals of pricing friction, billing changes, and developer churn.",
+          "url": "https://reddit.com/r/cursor"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "ElenaVerna",
+          "name": "Elena Verna",
+          "tier": "X2",
+          "role": "Head of Growth at Lovable; ex-SVP Growth SurveyMonkey; Reforge Partner",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Lovable employee; Reforge partner",
+          "status": "active",
+          "url": "https://x.com/ElenaVerna"
+        },
+        {
+          "handle": "poyark",
+          "name": "Kyle Poyar",
+          "tier": "X2",
+          "role": "Author Growth Unhinged; ex-Operating Partner OpenView",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Growth Unhinged paid newsletter sponsors",
+          "status": "active",
+          "url": "https://x.com/poyark"
+        },
+        {
+          "handle": "snowmaker",
+          "name": "Jared Friedman",
+          "tier": "X2",
+          "role": "Managing Director & GP at Y Combinator; co-founder Scribd",
+          "opinion_type": "expert_analysis",
+          "set_type": "conditional",
+          "confidence": "high",
+          "conflict": "YC batch marketing and portfolio investments",
+          "status": "active",
+          "url": "https://x.com/snowmaker"
+        },
+        {
+          "handle": "nikitabier",
+          "name": "Nikita Bier",
+          "tier": "X2",
+          "role": "Ex-Head of Product @ X; founder tbh (Meta), Gas (Discord); Lightspeed VP",
+          "opinion_type": "expert_analysis",
+          "set_type": "conditional",
+          "confidence": "high",
+          "conflict": "Lightspeed venture partner; adviser to X",
+          "status": "active",
+          "url": "https://x.com/nikitabier"
+        }
+      ],
+      "rss_feeds": [
+        {
+          "name": "Growth Unhinged (Kyle Poyar)",
+          "feed_url": "https://kylepoyar.substack.com/feed",
+          "site_url": "https://www.growthunhinged.com",
+          "tier": "Direct_RSS_Analysis",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Usage-based pricing benchmarks, PLG conversion funnels, and SaaS retention audits."
+        },
+        {
+          "name": "Elena Verna Substack",
+          "feed_url": "https://elenaverna.substack.com/feed",
+          "site_url": "https://www.elenaverna.com",
+          "tier": "Direct_RSS_Analysis",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "B2B PLG frameworks and AI-native growth loop breakdowns."
+        }
+      ],
+      "substack_and_newsletters": [
+        {
+          "name": "Growth Unhinged (Kyle Poyar)",
+          "feed_url": "https://kylepoyar.substack.com/feed",
+          "site_url": "https://www.growthunhinged.com",
+          "tier": "Direct_RSS_Analysis",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Usage-based pricing benchmarks, PLG conversion funnels, and SaaS retention audits.",
+          "title": "Growth Unhinged (Kyle Poyar)"
+        },
+        {
+          "name": "Elena Verna Substack",
+          "feed_url": "https://elenaverna.substack.com/feed",
+          "site_url": "https://www.elenaverna.com",
+          "tier": "Direct_RSS_Analysis",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "B2B PLG frameworks and AI-native growth loop breakdowns.",
+          "title": "Elena Verna Substack"
+        }
+      ],
+      "bluesky": []
+    },
+    {
+      "id": 4,
+      "name": "Failures / Shutdowns",
+      "slug": "failures_shutdowns",
+      "description": "Startup insolvencies, wind-downs, bankruptcy proceedings, cap table liquidations, and creditor negotiations.",
+      "recommended_permanent_set": [
+        "simpleclosure.com/blog",
+        "r/startups",
+        "r/ExperiencedDevs",
+        "@PeterJ_Walker"
+      ],
+      "reddit": [
+        {
+          "subreddit": "startups",
+          "tier": "R2",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "liquidating_founders",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Shutdown postmortems with financial specifics, remaining cash, and creditor terms.",
+          "url": "https://reddit.com/r/startups"
+        },
+        {
+          "subreddit": "ExperiencedDevs",
+          "tier": "R2",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "distressed_engineers",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Employee smoke signals: delayed payroll, sudden executive departures, cancelled equity.",
+          "url": "https://reddit.com/r/ExperiencedDevs"
+        },
+        {
+          "subreddit": "SaaS",
+          "tier": "R3",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "bootstrapped_failures",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "filter_rule": "Bootstrapped wind-downs and 'selling for parts' asset liquidation posts.",
+          "url": "https://reddit.com/r/SaaS"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "PeterJ_Walker",
+          "name": "Peter Walker",
+          "tier": "X2",
+          "role": "Data Storyteller; ex-Carta Insights Lead",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Carta invested in SimpleClosure (discounts offered to Carta clients)",
+          "status": "active",
+          "url": "https://x.com/PeterJ_Walker"
+        },
+        {
+          "handle": "shl",
+          "name": "Sahil Lavingia",
+          "tier": "X3",
+          "role": "Founder & Chairman of Gumroad (stepped down as CEO late 2025)",
+          "opinion_type": "practitioner_reaction",
+          "set_type": "conditional",
+          "confidence": "high",
+          "conflict": "Gumroad chairman; author",
+          "status": "active",
+          "url": "https://x.com/shl"
+        }
+      ],
+      "web_scrapers": [
+        {
+          "name": "SimpleClosure Research & Reports",
+          "url": "https://www.simpleclosure.com/blog",
+          "tier": "Official_Reports",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Scrape official dissolution data (H1 2026: SaaS 27.3%, AI 14.4% of shutdowns; median cash at death $11,900)."
+        }
+      ],
+      "bluesky": [],
+      "substack_and_newsletters": [
+        {
+          "title": "TechCrunch Startups",
+          "author": "TechCrunch Staff",
+          "tier": "Anchor_Release",
+          "platform": "rss",
+          "feed_url": "https://techcrunch.com/category/startups/feed/",
+          "web_url": "https://techcrunch.com/category/startups/"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Startup Economics",
+      "slug": "startup_economics",
+      "description": "Unit economics, gross margins, inference token costs, burn multiple, and valuation multiples.",
+      "recommended_permanent_set": [
+        "cloudedjudgement.substack.com/feed",
+        "simonwillison.net/atom/everything/",
+        "kylepoyar.substack.com/feed",
+        "@jasonlk",
+        "@martin_casado",
+        "@PeterJ_Walker",
+        "openrouter.ai/rankings"
+      ],
+      "reddit": [
+        {
+          "subreddit": "SaaS",
+          "tier": "R3",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "indie_founders",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "filter_rule": "Self-reported churn and payment processing margins.",
+          "url": "https://reddit.com/r/SaaS"
+        },
+        {
+          "subreddit": "startups",
+          "tier": "R2",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "early_founders",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Burn rate decisions, runway extension tactics, and infrastructure cost cutting.",
+          "url": "https://reddit.com/r/startups"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "jasonlk",
+          "name": "Jason Lemkin",
+          "tier": "X1",
+          "role": "Founder SaaStr & SaaStr Fund; co-founded EchoSign",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "SaaStr Fund portfolio; SaaStr conference sponsorships",
+          "status": "active",
+          "url": "https://x.com/jasonlk"
+        },
+        {
+          "handle": "jaminball",
+          "name": "Jamin Ball",
+          "tier": "X2",
+          "role": "Partner at Altimeter Capital; Author of Clouded Judgement",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Altimeter Capital public and private holdings",
+          "status": "active",
+          "url": "https://x.com/jaminball"
+        },
+        {
+          "handle": "martin_casado",
+          "name": "Martin Casado",
+          "tier": "X1",
+          "role": "General Partner a16z; co-founded Nicira",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "a16z infrastructure and AI portfolio; regulatory lobbying",
+          "status": "active",
+          "url": "https://x.com/martin_casado"
+        },
+        {
+          "handle": "dylan522p",
+          "name": "Dylan Patel",
+          "tier": "X2",
+          "role": "Chief Analyst SemiAnalysis",
+          "opinion_type": "expert_analysis",
+          "set_type": "conditional",
+          "confidence": "high",
+          "conflict": "Paid consulting clients across chipmakers and cloud hyperscalers",
+          "status": "active",
+          "url": "https://x.com/dylan522p"
+        },
+        {
+          "handle": "robwalling",
+          "name": "Rob Walling",
+          "tier": "X2",
+          "role": "Founder TinySeed, MicroConf; sold Drip",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "TinySeed portfolio (150+ bootstrapped/lean SaaS investments)",
+          "status": "active",
+          "url": "https://x.com/robwalling"
+        },
+        {
+          "handle": "PeterJ_Walker",
+          "name": "Peter Walker",
+          "tier": "X2",
+          "role": "Head of Insights at OpenRouter (ex-Carta); Data Storyteller",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "OpenRouter platform data and token routing business; ex-Carta equity data",
+          "status": "active",
+          "url": "https://x.com/PeterJ_Walker",
+          "monitoring_focus": "OpenRouter token burn monitoring: tracking AI startup inference spend velocity, model migration (closed vs open weights), and API gross margin compression."
+        }
+      ],
+      "rss_feeds": [
+        {
+          "name": "Clouded Judgement (Jamin Ball)",
+          "feed_url": "https://cloudedjudgement.substack.com/feed",
+          "site_url": "https://cloudedjudgement.substack.com",
+          "tier": "Direct_RSS_Analysis",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Weekly public SaaS valuation multiples (EV/NTM), cloud growth benchmarks, and exit math."
+        },
+        {
+          "name": "Simon Willison Blog",
+          "feed_url": "https://simonwillison.net/atom/everything/",
+          "site_url": "https://simonwillison.net",
+          "tier": "Direct_RSS_Analysis",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Flagged end of VC-subsidized token pricing and $200/mo lock-in tiers. Zero rate-limit Atom feed."
+        },
+        {
+          "name": "Growth Unhinged (Kyle Poyar)",
+          "feed_url": "https://kylepoyar.substack.com/feed",
+          "site_url": "https://www.growthunhinged.com",
+          "tier": "Direct_RSS_Analysis",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "SaaS pricing model transitions from seat-based to usage/outcome-based pricing."
+        }
+      ],
+      "web_scrapers": [
+        {
+          "name": "OpenRouter Token Telemetry & Model Rankings",
+          "url": "https://openrouter.ai/rankings",
+          "tier": "Platform_Telemetry",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Aggregate token consumption volume, top model market share by inference spend, and prompt-to-completion cost ratios across AI startups."
+        }
+      ],
+      "substack_and_newsletters": [
+        {
+          "name": "Clouded Judgement (Jamin Ball)",
+          "feed_url": "https://cloudedjudgement.substack.com/feed",
+          "site_url": "https://cloudedjudgement.substack.com",
+          "tier": "Direct_RSS_Analysis",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Weekly public SaaS valuation multiples (EV/NTM), cloud growth benchmarks, and exit math.",
+          "title": "Clouded Judgement (Jamin Ball)"
+        },
+        {
+          "name": "Simon Willison Blog",
+          "feed_url": "https://simonwillison.net/atom/everything/",
+          "site_url": "https://simonwillison.net",
+          "tier": "Direct_RSS_Analysis",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Flagged end of VC-subsidized token pricing and $200/mo lock-in tiers. Zero rate-limit Atom feed.",
+          "title": "Simon Willison Blog"
+        },
+        {
+          "name": "Growth Unhinged (Kyle Poyar)",
+          "feed_url": "https://kylepoyar.substack.com/feed",
+          "site_url": "https://www.growthunhinged.com",
+          "tier": "Direct_RSS_Analysis",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "SaaS pricing model transitions from seat-based to usage/outcome-based pricing.",
+          "title": "Growth Unhinged (Kyle Poyar)"
+        }
+      ],
+      "bluesky": []
+    },
+    {
+      "id": 6,
+      "name": "Founder / Operator Decisions",
+      "slug": "founder_operator_decisions",
+      "description": "Co-founder equity disputes, pivot execution, leadership restructuring, return-to-office, and multi-product roadmaps.",
+      "recommended_permanent_set": [
+        "@gokulr",
+        "@parkerconrad",
+        "r/startups",
+        "r/ExperiencedDevs"
+      ],
+      "reddit": [
+        {
+          "subreddit": "startups",
+          "tier": "R2",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "founders",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Co-founder conflicts, equity vesting disputes, and early pivots.",
+          "url": "https://reddit.com/r/startups"
+        },
+        {
+          "subreddit": "ExperiencedDevs",
+          "tier": "R2",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "senior_engineers",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Impact of founder decisions on engineering org: reorgs, RTO mandates, AI tool mandates.",
+          "url": "https://reddit.com/r/ExperiencedDevs"
+        },
+        {
+          "subreddit": "ProductManagement",
+          "tier": "R2",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "product_managers",
+          "set_type": "conditional",
+          "confidence": "medium",
+          "filter_rule": "Roadmap politics and product org structural shifts.",
+          "url": "https://reddit.com/r/ProductManagement"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "gokulr",
+          "name": "Gokul Rajaram",
+          "tier": "X1",
+          "role": "Marathon Capital; former product leader at Google (AdSense), Facebook, Square, DoorDash",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Extensive angel portfolio; public board seats (Coinbase, Pinterest)",
+          "status": "active",
+          "url": "https://x.com/gokulr"
+        },
+        {
+          "handle": "parkerconrad",
+          "name": "Parker Conrad",
+          "tier": "X1",
+          "role": "CEO & co-founder of Rippling; founded Zenefits; Compound Startup proponent",
+          "opinion_type": "expert_analysis",
+          "set_type": "conditional",
+          "confidence": "high",
+          "conflict": "Rippling CEO; litigation with Deel ongoing since 2025 (discount competitor remarks)",
+          "status": "active",
+          "url": "https://x.com/parkerconrad"
+        }
+      ],
+      "bluesky": [],
+      "substack_and_newsletters": []
+    },
+    {
+      "id": 7,
+      "name": "M&A / Acquisitions",
+      "slug": "m_and_a_acquisitions",
+      "description": "Tech acquisitions, acqui-hires, reverse licensing deals, exit multiples, and talent retention outcomes.",
+      "recommended_permanent_set": [
+        "@danprimack",
+        "newsletter.pragmaticengineer.com/feed",
+        "cloudedjudgement.substack.com/feed"
+      ],
+      "reddit": [
+        {
+          "subreddit": "startups",
+          "tier": "R2",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "acquired_founders",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Firsthand accounts of selling, acqui-hire terms, and escrow holdbacks.",
+          "url": "https://reddit.com/r/startups"
+        },
+        {
+          "subreddit": "ExperiencedDevs",
+          "tier": "R2",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "acquired_engineers",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Employee outcomes post-acquisition: retention bonuses, equity haircut, culture clash.",
+          "url": "https://reddit.com/r/ExperiencedDevs"
+        },
+        {
+          "subreddit": "SaaS",
+          "tier": "R3",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "micro_sellers",
+          "set_type": "permanent",
+          "confidence": "medium",
+          "filter_rule": "Sales of small SaaS businesses on Acquire.com / Flippa.",
+          "url": "https://reddit.com/r/SaaS"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "danprimack",
+          "name": "Dan Primack",
+          "tier": "X4",
+          "role": "Axios Business Editor; Pro Rata",
+          "opinion_type": "expert_reporting",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Axios employer",
+          "status": "active",
+          "url": "https://x.com/danprimack"
+        },
+        {
+          "handle": "alex",
+          "name": "Alex Wilhelm",
+          "tier": "X4",
+          "role": "Cautious Optimism; co-host This Week in Startups",
+          "opinion_type": "expert_reporting",
+          "set_type": "conditional",
+          "confidence": "medium",
+          "conflict": "This Week in Startups / LAUNCH sponsor and investing ties",
+          "status": "active",
+          "url": "https://x.com/alex"
+        }
+      ],
+      "rss_feeds": [
+        {
+          "name": "The Pragmatic Engineer (Gergely Orosz)",
+          "feed_url": "https://newsletter.pragmaticengineer.com/feed",
+          "site_url": "https://pragmaticengineer.com",
+          "tier": "Direct_RSS_Analysis",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Forensic reporting on Big Tech 'licensing & hire' pseudo-acquisitions (Inflection, Character, Adept)."
+        },
+        {
+          "name": "Clouded Judgement (Jamin Ball)",
+          "feed_url": "https://cloudedjudgement.substack.com/feed",
+          "site_url": "https://cloudedjudgement.substack.com",
+          "tier": "Direct_RSS_Analysis",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Strategic M&A multiple comps and premium-to-public multiples."
+        }
+      ],
+      "substack_and_newsletters": [
+        {
+          "name": "The Pragmatic Engineer (Gergely Orosz)",
+          "feed_url": "https://newsletter.pragmaticengineer.com/feed",
+          "site_url": "https://pragmaticengineer.com",
+          "tier": "Direct_RSS_Analysis",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Forensic reporting on Big Tech 'licensing & hire' pseudo-acquisitions (Inflection, Character, Adept).",
+          "title": "The Pragmatic Engineer (Gergely Orosz)"
+        },
+        {
+          "name": "Clouded Judgement (Jamin Ball)",
+          "feed_url": "https://cloudedjudgement.substack.com/feed",
+          "site_url": "https://cloudedjudgement.substack.com",
+          "tier": "Direct_RSS_Analysis",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Strategic M&A multiple comps and premium-to-public multiples.",
+          "title": "Clouded Judgement (Jamin Ball)"
+        }
+      ],
+      "bluesky": []
+    },
+    {
+      "id": 8,
+      "name": "Hiring / Labor",
+      "slug": "hiring_labor",
+      "description": "Tech labor contraction, layoffs, compensation benchmarks, interview cheating, and hiring bars.",
+      "recommended_permanent_set": [
+        "r/ExperiencedDevs",
+        "newsletter.pragmaticengineer.com/feed",
+        "layoffs.fyi (direct database)"
+      ],
+      "reddit": [
+        {
+          "subreddit": "ExperiencedDevs",
+          "tier": "R1",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "senior_engineers",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Layoffs, hiring bar, startup equity vs big-tech cash. Only Reddit community reliably R1.",
+          "url": "https://reddit.com/r/ExperiencedDevs"
+        },
+        {
+          "subreddit": "cscareerquestions",
+          "tier": "R3",
+          "opinion_type": "public_reaction",
+          "sub_type": "students_graduates",
+          "set_type": "conditional",
+          "confidence": "medium",
+          "filter_rule": "Leading indicator of sentiment in entry-level tech job market. High noise.",
+          "url": "https://reddit.com/r/cscareerquestions"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "GergelyOrosz",
+          "name": "Gergely Orosz",
+          "tier": "X2",
+          "role": "Author The Pragmatic Engineer (#1 tech newsletter); ex-Uber EM",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Reader-funded; personal angel investments disclosed",
+          "status": "active",
+          "url": "https://x.com/GergelyOrosz"
+        },
+        {
+          "handle": "alinelernerLLC",
+          "name": "Aline Lerner",
+          "tier": "X2",
+          "role": "Founder & CEO interviewing.io; ex-Udacity",
+          "opinion_type": "expert_analysis",
+          "set_type": "conditional",
+          "confidence": "high",
+          "conflict": "Sells technical hiring and interview prep services",
+          "status": "active",
+          "url": "https://x.com/alinelernerLLC"
+        },
+        {
+          "handle": "roger_lee",
+          "name": "Roger Lee",
+          "tier": "X2",
+          "role": "Creator Layoffs.fyi; co-founder Comprehensive.io",
+          "opinion_type": "expert_reporting",
+          "set_type": "conditional",
+          "confidence": "high",
+          "conflict": "Comprehensive.io tech compensation benchmarking business",
+          "status": "active",
+          "url": "https://x.com/roger_lee"
+        }
+      ],
+      "rss_feeds": [
+        {
+          "name": "The Pragmatic Engineer (Gergely Orosz)",
+          "feed_url": "https://newsletter.pragmaticengineer.com/feed",
+          "site_url": "https://pragmaticengineer.com",
+          "tier": "Direct_RSS_Analysis",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "The most rigorous public reporting on tech labor, compensation, and AI impact on junior dev headcount."
+        }
+      ],
+      "web_scrapers": [
+        {
+          "name": "Layoffs.fyi Database",
+          "url": "https://layoffs.fyi",
+          "tier": "Official_Reports",
+          "opinion_type": "expert_reporting",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Direct ingestion of tracked tech layoff events (over 4,400 events tracked; 81,700 layoffs in Q1 2026)."
+        }
+      ],
+      "substack_and_newsletters": [
+        {
+          "name": "The Pragmatic Engineer (Gergely Orosz)",
+          "feed_url": "https://newsletter.pragmaticengineer.com/feed",
+          "site_url": "https://pragmaticengineer.com",
+          "tier": "Direct_RSS_Analysis",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "The most rigorous public reporting on tech labor, compensation, and AI impact on junior dev headcount.",
+          "title": "The Pragmatic Engineer (Gergely Orosz)"
+        }
+      ],
+      "bluesky": []
+    },
+    {
+      "id": 9,
+      "name": "Technology / New Categories",
+      "slug": "technology_new_categories",
+      "description": "Frontier AI models, autonomous coding agents, open-weight benchmarks, inference stacks, and dev tools.",
+      "recommended_permanent_set": [
+        "simonwillison.net/atom/everything/",
+        "latent.space/feed",
+        "r/LocalLLaMA",
+        "r/ExperiencedDevs"
+      ],
+      "reddit": [
+        {
+          "subreddit": "LocalLLaMA",
+          "tier": "R2",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "ai_engineers",
+          "set_type": "conditional",
+          "confidence": "high",
+          "filter_rule": "Hands-on engineering verdicts on open-weight models, quantization, and inference speed.",
+          "url": "https://reddit.com/r/LocalLLaMA"
+        },
+        {
+          "subreddit": "ExperiencedDevs",
+          "tier": "R2",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "senior_engineers",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "How autonomous AI coding tools actually perform in production enterprise codebases.",
+          "url": "https://reddit.com/r/ExperiencedDevs"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "simonw",
+          "name": "Simon Willison",
+          "tier": "X2",
+          "role": "Creator Datasette; co-creator Django; independent AI researcher",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "Reader/sponsor funded; early model access with disclosures",
+          "status": "active",
+          "url": "https://x.com/simonw"
+        },
+        {
+          "handle": "swyx",
+          "name": "swyx (Shawn Wang)",
+          "tier": "X2",
+          "role": "Latent Space host; AI Engineer Fair; Cognition (Devin)",
+          "opinion_type": "expert_analysis",
+          "set_type": "conditional",
+          "confidence": "high",
+          "conflict": "Cognition affiliation (competes in AI coding); conference sponsors",
+          "status": "active",
+          "url": "https://x.com/swyx"
+        }
+      ],
+      "rss_feeds": [
+        {
+          "name": "Simon Willison Blog",
+          "feed_url": "https://simonwillison.net/atom/everything/",
+          "site_url": "https://simonwillison.net",
+          "tier": "Direct_RSS_Analysis",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Independent capability testing of LLM releases, prompt injection, and developer tooling. 100% full-text Atom feed."
+        },
+        {
+          "name": "Latent Space (swyx & Alessio)",
+          "feed_url": "https://latent.space/feed",
+          "site_url": "https://latent.space",
+          "tier": "Direct_RSS_Analysis",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Deep technical dives into the AI Engineer stack, agents, and evaluations."
+        }
+      ],
+      "web_scrapers": [
+        {
+          "name": "OpenRouter Model Telemetry & Adoption Leaderboard",
+          "url": "https://openrouter.ai/rankings",
+          "tier": "Platform_Telemetry",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Live model consumption market share (Claude vs GPT-4o vs DeepSeek vs open weights) showing AI startup architecture migrations."
+        }
+      ],
+      "substack_and_newsletters": [
+        {
+          "name": "Simon Willison Blog",
+          "feed_url": "https://simonwillison.net/atom/everything/",
+          "site_url": "https://simonwillison.net",
+          "tier": "Direct_RSS_Analysis",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Independent capability testing of LLM releases, prompt injection, and developer tooling. 100% full-text Atom feed.",
+          "title": "Simon Willison Blog"
+        },
+        {
+          "name": "Latent Space (swyx & Alessio)",
+          "feed_url": "https://latent.space/feed",
+          "site_url": "https://latent.space",
+          "tier": "Direct_RSS_Analysis",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Deep technical dives into the AI Engineer stack, agents, and evaluations.",
+          "title": "Latent Space (swyx & Alessio)"
+        }
+      ],
+      "bluesky": []
+    },
+    {
+      "id": 10,
+      "name": "Ecosystem / Founder Culture",
+      "slug": "ecosystem_founder_culture",
+      "description": "Accelerator dynamics, founder work norms, Silicon Valley ideological debates, and bootstrapping philosophy.",
+      "recommended_permanent_set": [
+        "@garrytan",
+        "@paulg",
+        "r/startups",
+        "news.ycombinator.com (Algolia API)"
+      ],
+      "reddit": [
+        {
+          "subreddit": "startups",
+          "tier": "R2",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "early_founders",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Grassroots reaction to Silicon Valley founder memes and work culture edicts.",
+          "url": "https://reddit.com/r/startups"
+        },
+        {
+          "subreddit": "ycombinator",
+          "tier": "R3",
+          "opinion_type": "practitioner_reaction",
+          "sub_type": "applicants_alumni",
+          "set_type": "conditional",
+          "confidence": "medium",
+          "filter_rule": "Sentiment about accelerator prestige, standard terms, and batch acceptance.",
+          "url": "https://reddit.com/r/ycombinator"
+        },
+        {
+          "subreddit": "Entrepreneur",
+          "tier": "R4",
+          "opinion_type": "public_reaction",
+          "sub_type": "general_public",
+          "set_type": "discovery",
+          "confidence": "low",
+          "filter_rule": "Discovery only. Ruined by self-promotion; never cite as attribution.",
+          "url": "https://reddit.com/r/Entrepreneur"
+        }
+      ],
+      "x_twitter": [
+        {
+          "handle": "garrytan",
+          "name": "Garry Tan",
+          "tier": "X1",
+          "role": "President & CEO of Y Combinator; founder Initialized",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "conflict": "YC portfolio bias; SF municipal politics donor/commenter",
+          "status": "active",
+          "url": "https://x.com/garrytan"
+        },
+        {
+          "handle": "paulg",
+          "name": "Paul Graham",
+          "tier": "X1",
+          "role": "YC co-founder; essayist (e.g. 'Founder Mode')",
+          "opinion_type": "expert_analysis",
+          "set_type": "conditional",
+          "confidence": "high",
+          "conflict": "YC emeritus; personal ideological posts",
+          "status": "active",
+          "url": "https://x.com/paulg"
+        }
+      ],
+      "rss_feeds": [
+        {
+          "name": "Paul Graham Essays",
+          "feed_url": "https://paulgraham.com/rss.html",
+          "site_url": "https://paulgraham.com",
+          "tier": "Direct_RSS_Analysis",
+          "opinion_type": "expert_analysis",
+          "set_type": "conditional",
+          "confidence": "high",
+          "filter_rule": "Norm-setting essays on startup execution and founder psychology."
+        }
+      ],
+      "web_scrapers": [
+        {
+          "name": "Hacker News (Algolia Unauthenticated API)",
+          "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=50",
+          "tier": "Official_Reports",
+          "opinion_type": "expert_analysis",
+          "set_type": "permanent",
+          "confidence": "high",
+          "filter_rule": "Official Algolia API for Hacker News. Completely unauthenticated with zero rate limits."
+        }
+      ],
+      "substack_and_newsletters": [
+        {
+          "name": "Paul Graham Essays",
+          "feed_url": "https://paulgraham.com/rss.html",
+          "site_url": "https://paulgraham.com",
+          "tier": "Direct_RSS_Analysis",
+          "opinion_type": "expert_analysis",
+          "set_type": "conditional",
+          "confidence": "high",
+          "filter_rule": "Norm-setting essays on startup execution and founder psychology.",
+          "title": "Paul Graham Essays"
+        }
+      ],
+      "bluesky": []
+    }
+  ]
+}
